@@ -1,0 +1,24 @@
+{
+  "name": "booking_system",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cptmilad1/Booking_system.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/cptmilad1/Booking_system/issues"
+  },
+  "homepage": "https://github.com/cptmilad1/Booking_system#readme",
+  "dependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
