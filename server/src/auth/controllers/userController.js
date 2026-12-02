@@ -70,9 +70,37 @@ async function refreshToken(req, res){
     return Report(200, 'Token refreshed successfully', {user : user.rows[0]}, res)
 }
 
+async function getAllUsers(req, res){
+    const users = await pool.query(`SELECT * FROM users`)
+    return Report(200, 'Users fetched successfully', {users : users.rows}, res)
+}
+
+async function getUserById(req, res){
+    const {id} = req.params
+    const user = await pool.query(`SELECT * FROM users WHERE id = $1`, [id])
+    if(user.rowCount == 0) throw new AppError(404, "User not found!")
+    return Report(200, 'User fetched successfully', {user : user.rows[0]}, res)
+}
+
+async function updateUser(req, res){
+    const {id} = req.params
+    const {name, email, phone} = req.body
+    const normEmail = normlizeEmail(email)
+    const user = await pool.query(`UPDATE users SET name = $1, email = $2, phone = $3 WHERE id = $4 RETURNING *`, [name, normEmail, phone, id])
+    if(user.rowCount == 0) throw new AppError(404, "User not found!")
+    return Report(200, 'User updated successfully', {user : user.rows[0]}, res)
+}
+
+async function deleteUser(req, res){
+    const {id} = req.params
+    const user = await pool.query(`DELETE FROM users WHERE id = $1 RETURNING *`, [id])
+    if(user.rowCount == 0) throw new AppError(404, "User not found!")
+    return Report(200, 'User deleted successfully', {user : user.rows[0]}, res)
+}
+
 async function logout(req, res){
     clearAuthCookies(res)
     return Report(200, 'Logout successful', {}, res)
 }
 
-module.exports = {signUp, verifyCode, login, refreshToken, logout}
+module.exports = {signUp, verifyCode, login, refreshToken, logout, getAllUsers, getUserById, updateUser, deleteUser}
