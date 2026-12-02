@@ -14,6 +14,16 @@ function createRefreshToken(userId) {
   return jwt.sign({ userId }, process.env.JWT_REFRESH_SECRET, { expiresIn: '7d' })
 }
 
+function verifyRefreshToken(token) {
+  if (!process.env.JWT_REFRESH_SECRET) throw new Error('JWT_REFRESH_SECRET is not configured')
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET)
+    return decoded.userId
+  } catch (error) {
+    throw new Error('Invalid refresh token')
+  }
+}
+
 async function hashToken(token) {
   const hashed = await crypto.createHash('sha256').update(token).digest('hex')
   return hashed
@@ -52,4 +62,9 @@ async function createVerificationCode() {
     return code
 }
 
-module.exports = { createAccessToken, createRefreshToken, hashToken, setAuthCookies, compareToken, createVerificationCode, createHash }
+function clearAuthCookies(res) {
+  res.clearCookie('access_token', cookieOptions('lax'))
+  res.clearCookie('refresh_token', cookieOptions('strict'))
+}
+
+module.exports = { createAccessToken, createRefreshToken, hashToken, setAuthCookies, compareToken, createVerificationCode, createHash, clearAuthCookies, verifyRefreshToken }

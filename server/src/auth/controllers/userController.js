@@ -1,8 +1,7 @@
 const AppError = require('../../handlers/appError')
 const Report = require('../../handlers/reporter')
-const bcrypt = require('bcrypt')
 const pool = require('../../db/base/pool')
-const {createAccessToken, createHash, createVerificationCode, createRefreshToken, setAuthCookies, compareToken} = require('../utils/jwtCreation')
+const {createAccessToken, createHash, createVerificationCode, createRefreshToken, setAuthCookies, compareToken, clearAuthCookies, verifyRefreshToken} = require('../utils/jwtCreation')
 const sendVerificationEmail = require('../utils/emailVerification')
 
 function normlizeEmail(params){
@@ -59,4 +58,21 @@ async function login(req, res){
     return Report(200, 'Login successful', {user : user.rows[0]}, res)
 }
 
-module.exports = {signUp, verifyCode, login}
+async function refreshToken(req, res){
+    const refreshToken = req.cookies.refresh_token
+    if(!refreshToken) throw new AppError(401, "Refresh token not found!")
+    const userId = verifyRefreshToken(refreshToken)
+    const user = await pool.query(`SELECT * FROM users WHERE id = $1`, [userId])
+    if(user.rowCount == 0) throw new AppError(404, "User not found!")
+    const accessToken = createAccessToken(user)
+    const newRefreshToken = createRefreshToken(user.id)
+    setAuthCookies(res, accessToken, newRefreshToken)
+    return Report(200, 'Token refreshed successfully', {user : user.rows[0]}, res)
+}
+
+async function logout(req, res){
+    clearAuthCookies(res)
+    return Report(200, 'Logout successful', {}, res)
+}
+
+module.exports = {signUp, verifyCode, login, refreshToken, logout}
