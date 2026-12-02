@@ -1,0 +1,57 @@
+const AppError = require('../../handlers/appError')
+const Report = require('../../handlers/reporter')
+const bcrypt = require('bcrypt')
+const pool = require('../../db/base/pool')
+const {createAccessToken, createHash, createVerificationCode, createRefreshToken, setAuthCookies, compareToken} = require('../utils/jwtCreation')
+
+function normlizeEmail(params){
+    return params.toLowerCase()
+}
+
+async function signUp(req, res){
+    const {name, email, password, phone} = req.body
+    const normEmail = normlizeEmail(email)
+    const hash = createHash(password)
+
+    const user = await pool.query(`INSERT INTO users (name, email, password_hash, phone)
+        VALUES($1, $2, $3, $4)`, [name, normEmail, hash, phone])
+    if(user.rowCount == 0) throw new AppError(404, "Cannot Add User!")
+    
+    let verification = null
+    let codeStored = false
+    for (let attempt = 0; attempt < 10 && !codeStored; attempt += 1) {
+        verification = createVerificationCode()
+        const codeResult = await pool.query(
+          `insert into verify_token (user_id, token, expire_at)
+           values($1, $2, NOW() + INTERVAL '15 minutes')
+           on conflict (token) do nothing
+           returning token`,
+          [user.id, verification],
+        )
+        codeStored = codeResult.rowCount === 1
+      }
+    if (!codeStored) throw new AppError(503, 'Could not generate a unique email verification code.')
+    await sendVerificationEmail(email, verification)
+    return Report(201, 'Signup successfully', {user : user.rows[0]}, res)
+}
+
+async function verifyCode(req, res) {
+    let {code} = req.body
+    const token = await pool.query(`SELECT * FROM verify_token WHERE token = $1`, [code])
+    if(token.rowCount == 0) throw new AppError(404, "Invalid verification code!")
+    const accessToken = createAccessToken(user)
+    const refreshToken = createRefreshToken(user.id)
+    setAuthCookies(res, accessToken, refreshToken)
+    return Report(200, 'Verification successful', {token : token.rows[0]}, res)
+}
+
+async function login(req, res){
+    const {email, password} = req.body
+    const normEmail = normlizeEmail(email)
+    const user = await pool.query(`SELECT * FROM users WHERE email = $1`, [normEmail])
+    if(user.rowCount == 0) throw new AppError(404, "User not found!")
+    const compare = compareToken(password, user.password)
+    return Report(200, 'Login successful', {user : user.rows[0]}, res)
+}
+
+module.exports = {signUp, verifyCode, login}

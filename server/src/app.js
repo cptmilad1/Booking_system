@@ -4,7 +4,8 @@ const app = express();
 const authRouter = require('./auth/router/router');
 app.use('/auth', authRouter);
 
-
+const allRoutes = require('../src/router/router')
+app.use('/', allRoutes)
 
 
 app.listen(process.env.PORT || 3000, () => {
