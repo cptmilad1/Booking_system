@@ -3,6 +3,7 @@ const Report = require('../../handlers/reporter')
 const bcrypt = require('bcrypt')
 const pool = require('../../db/base/pool')
 const {createAccessToken, createHash, createVerificationCode, createRefreshToken, setAuthCookies, compareToken} = require('../utils/jwtCreation')
+const sendVerificationEmail = require('../utils/emailVerification')
 
 function normlizeEmail(params){
     return params.toLowerCase()
@@ -51,6 +52,10 @@ async function login(req, res){
     const user = await pool.query(`SELECT * FROM users WHERE email = $1`, [normEmail])
     if(user.rowCount == 0) throw new AppError(404, "User not found!")
     const compare = compareToken(password, user.password)
+    if(!compare) throw new AppError(401, "Invalid password!")
+    const accessToken = createAccessToken(user)
+    const refreshToken = createRefreshToken(user.id)
+    setAuthCookies(res, accessToken, refreshToken)
     return Report(200, 'Login successful', {user : user.rows[0]}, res)
 }
 

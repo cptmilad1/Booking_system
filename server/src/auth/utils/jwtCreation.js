@@ -20,6 +20,7 @@ async function hashToken(token) {
 }
 async function createHash(params) {
   const hash = await bcrypt.hash(params, 10)
+  return hash
 }
 async function compareToken(token, hashedToken) {
   const compare = await bcrypt.compare(token, hashedToken)
