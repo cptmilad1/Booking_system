@@ -118,5 +118,6 @@ create table verify_token(
   user_id     int not   null,
   token       text not  null unique,
   expire_at   timestamp not null,
-  created_at  timestamp default current_timestamp
+  created_at  timestamp default current_timestamp,
+  is_verified boolean default false
 );

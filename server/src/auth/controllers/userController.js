@@ -39,9 +39,13 @@ async function verifyCode(req, res) {
     let {code} = req.body
     const token = await pool.query(`SELECT * FROM verify_token WHERE token = $1`, [code])
     if(token.rowCount == 0) throw new AppError(404, "Invalid verification code!")
+    if(token.rows[0].expire_at < new Date()) throw new AppError(400, "Verification code expired!")
+    if(token.rows[0].is_verified) throw new AppError(400, "Verification code already used!")
+    await pool.query(`UPDATE verify_token SET is_verified = true WHERE token = $1`, [code])
     const accessToken = createAccessToken(user)
     const refreshToken = createRefreshToken(user.id)
     setAuthCookies(res, accessToken, refreshToken)
+    if(token.rowCount >= 1) await pool.query(`DELETE FROM verify_token WHERE token = $1`, [code])
     return Report(200, 'Verification successful', {token : token.rows[0]}, res)
 }
 
@@ -50,7 +54,7 @@ async function login(req, res){
     const normEmail = normlizeEmail(email)
     const user = await pool.query(`SELECT * FROM users WHERE email = $1`, [normEmail])
     if(user.rowCount == 0) throw new AppError(404, "User not found!")
-    const compare = compareToken(password, user.password)
+    const compare = compareToken(password, user.rows[0].password_hash)
     if(!compare) throw new AppError(401, "Invalid password!")
     const accessToken = createAccessToken(user)
     const refreshToken = createRefreshToken(user.id)
@@ -67,7 +71,7 @@ async function refreshToken(req, res){
     const accessToken = createAccessToken(user)
     const newRefreshToken = createRefreshToken(user.id)
     setAuthCookies(res, accessToken, newRefreshToken)
-    return Report(200, 'Token refreshed successfully', {user : user.rows[0]}, res)
+    return Report(200, 'Token refreshed successfully', res)
 }
 
 async function getAllUsers(req, res){

@@ -1,6 +1,9 @@
 const express = require('express');
 const app = express();
 
+app.use(express.json());
+app.use(express.urlencoded())
+
 const authRouter = require('./auth/router/router');
 app.use('/auth', authRouter);
 
