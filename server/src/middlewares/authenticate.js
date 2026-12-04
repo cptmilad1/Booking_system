@@ -16,7 +16,7 @@ const authentication = async(req,res,next)=>{
         if (err.name === 'TokenExpiredError' || err.name === 'JsonWebTokenError') {
             return res.status(401).json({ message: "Invalid or expired access token." })
         }
-        return res.json({message: "Validation Error!"})
+        return next(err)
     }
 }
 module.exports = authentication;

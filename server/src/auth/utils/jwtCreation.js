@@ -13,7 +13,6 @@ function createAccessToken(user) {
 }
 
 async function createRefreshToken(userId) {
-  await pool.query(`DELETE FROM refresh_tokens WHERE user_id = $1`, [userId])
   if (!process.env.JWT_REFRESH_SECRET) throw new Error('JWT_REFRESH_SECRET is not configured')
   const refreshToken = jwt.sign({ userId }, process.env.JWT_REFRESH_SECRET, { expiresIn: '7d' })
   const hashedToken = await hashToken(refreshToken)
@@ -22,6 +21,7 @@ async function createRefreshToken(userId) {
 }
 
 async function verifyRefreshToken(token) {
+  //need to delete the refresh token from the database after it is used to prevent reuse
   if (!process.env.JWT_REFRESH_SECRET) throw new Error('JWT_REFRESH_SECRET is not configured')
   try {
     const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET)
@@ -48,7 +48,7 @@ function cookieOptions(sameSite) {
   return {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production' && true,
-    sameSite : 'none',
+    sameSite : sameSite || 'none',
     path: '/',
   }
 }

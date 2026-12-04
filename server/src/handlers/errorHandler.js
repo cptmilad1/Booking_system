@@ -1,7 +1,9 @@
+const Report = require('./reporter')
+
 const ErrorHandler = (err, req, res, next) => {
   const statusCode = err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
-  Report(statusCode, message, [], res);
+  const message = statusCode >= 500 ? 'Internal Server Error' : err.message;
+  return Report(statusCode, message || 'Internal Server Error', [], res);
 };
 
-export default ErrorHandler;
+module.exports = ErrorHandler;
