@@ -4,7 +4,7 @@ const pool = require('../db/base/pool')
 const authentication = async(req,res,next)=>{
     try{
         const token = req.cookies?.access_token
-        if(!token)return res.status(401).json({message: "Authenticate required"})
+        if(!token)return res.status(401).json({message: "Authentication required"})
         const decode = jwt.verify(token, process.env.JWT_SECRET)
         const result = await pool.query(`select role from users where id=$1`, [decode.userId])
         if(result.rowCount == 0) return res.status(401).json({message: "User Not found"})

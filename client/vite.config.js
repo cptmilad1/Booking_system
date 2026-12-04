@@ -4,4 +4,17 @@ import tailwindcss from "@tailwindcss/vite"
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(),tailwindcss()],
+  server: {
+    proxy: {
+      '/auth': 'http://localhost:4000',
+      '/provider_profiles': 'http://localhost:4000',
+      '/services': 'http://localhost:4000',
+      '/working_hours': 'http://localhost:4000',
+      '/time_off': 'http://localhost:4000',
+      '/bookings': 'http://localhost:4000',
+      '/payments': 'http://localhost:4000',
+      '/notifications': 'http://localhost:4000',
+      '/reviews': 'http://localhost:4000',
+    },
+  },
 })

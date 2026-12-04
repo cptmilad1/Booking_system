@@ -1,0 +1,74 @@
+import { useRef } from 'react'
+import { ActionButton, Brand } from '../../../shared/components'
+import { useGsapEntrance } from '../../../shared/hooks'
+import { useAppStore } from '../../../shared/store/useAppStore'
+import { useAuthForm } from '../hooks/useAuthForm'
+import AuthForm from '../components/AuthForm'
+
+export default function AuthPage() {
+  const root = useRef(null)
+  const authView = useAppStore((state) => state.authView)
+  const setAuthView = useAppStore((state) => state.setAuthView)
+  const setActivePage = useAppStore((state) => state.setActivePage)
+  const auth = useAuthForm()
+  useGsapEntrance(root)
+
+  const switchMode = (mode) => {
+    auth.reset()
+    setAuthView(mode)
+  }
+
+  return (
+    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-white font-vazirmatn text-[#242820] max-md:w-[calc(100%-36px)]" ref={root} dir="rtl">
+      <header className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#242820]/10 max-md:h-[66px]" data-enter>
+        <button className="border-0 bg-transparent p-0" onClick={() => setActivePage('intro')} aria-label="بازگشت به صفحه‌ی معرفی"><Brand /></button>
+        <button className="cursor-pointer rounded-xl border border-[#242820]/10 bg-white px-4 py-2.5 text-[12px] font-bold shadow-sm" onClick={() => setActivePage('intro')}>بازگشت به خانه</button>
+      </header>
+      <section className="grid flex-1 grid-cols-[0.9fr_1fr] items-center gap-[8%] px-[3%] py-[43px] pb-[60px] max-md:grid-cols-1 max-md:gap-[15px] max-md:px-0 max-md:py-6 max-md:pb-10">
+        <div className="relative flex min-h-[460px] flex-col justify-center overflow-hidden max-md:min-h-0 max-md:px-0.5 max-md:pt-3" data-enter>
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-[#697468]">
+            <span className="size-[7px] rounded-full bg-[#86a286] shadow-[0_0_0_4px_rgba(134,162,134,0.13)]" />
+            شروعی برای برنامه‌ریزی بهتر
+          </span>
+          <h2 className="my-6 text-[clamp(38px,4vw,54px)] leading-[1.37] font-extrabold tracking-[-2.7px] max-md:my-3 max-md:text-[32px]">
+            همه‌ی قرارهایت،<br /><span className="text-[#435c4b]">در یک جای آرام.</span>
+          </h2>
+          <p className="m-0 max-w-[365px] text-sm leading-[2.15] text-[#777a71] max-md:text-[11px]">
+            حساب نوبتت را بساز تا رزروها و زمان‌بندی‌ها همیشه مرتب بمانند.
+          </p>
+          <div className="pointer-events-none absolute -bottom-[180px] left-[-55px] text-[430px] leading-none font-extrabold text-[#5e785f]/[0.055] max-md:-bottom-[120px] max-md:left-[-15px] max-md:text-[260px]" aria-hidden="true">ن</div>
+        </div>
+        <div className="mx-auto w-full max-w-[440px] justify-self-center">
+          {!auth.isVerifying && (
+            <div className="mx-auto mb-[15px] flex w-max gap-1 rounded-[13px] border border-[#242820]/[0.08] bg-white p-1 shadow-sm" data-enter>
+              <button
+                type="button"
+                className={`min-w-[75px] cursor-pointer rounded-[10px] border-0 px-3 py-2 text-[11px] ${authView === 'login' ? 'bg-[#fff3ea] font-bold text-[#cf6124]' : 'bg-white text-[#878980]'}`}
+                onClick={() => switchMode('login')}
+              >ورود</button>
+              <button
+                type="button"
+                className={`min-w-[75px] cursor-pointer rounded-[10px] border-0 px-3 py-2 text-[11px] ${authView === 'signup' ? 'bg-[#fff3ea] font-bold text-[#cf6124]' : 'bg-white text-[#878980]'}`}
+                onClick={() => switchMode('signup')}
+              >ثبت‌نام</button>
+            </div>
+          )}
+          <AuthForm auth={auth} />
+          {!auth.isVerifying && (
+            <p className="mt-[18px] text-center text-[11px] text-[#85877f]" data-enter>
+              {authView === 'signup' ? 'حساب داری؟' : 'هنوز حساب نداری؟'}
+              <button
+                className="mr-2 cursor-pointer border-0 bg-transparent p-0 font-bold text-[#435c4b]"
+                type="button"
+                onClick={() => switchMode(authView === 'signup' ? 'login' : 'signup')}
+              >
+                {authView === 'signup' ? 'وارد شو' : 'ثبت‌نام کن'}
+              </button>
+            </p>
+          )}
+          <ActionButton tint="#ffffff" className="mt-3 w-full border border-[#242820]/10" onClick={() => setActivePage('intro')}>صفحه‌ی معرفی</ActionButton>
+        </div>
+      </section>
+    </main>
+  )
+}

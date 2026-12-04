@@ -20,6 +20,6 @@ router.get('/get-users', authentication,  authorize('admin'), getAllUsers);
 router.get('/get-user/:id', authentication, ownerShip, getUserById);
 router.put('/update-user/:id', authentication, ownerShip, updateUser);
 router.delete('/delete-user/:id', authentication, ownerShip, deleteUser);
-router.get('/logout', authentication, logout);
+router.get('/logout', logout);
 
 module.exports = router;

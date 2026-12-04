@@ -1,0 +1,33 @@
+import { GlassCard } from '../../../shared/components'
+
+const links = [
+  { id: 'upcoming', icon: '◷', label: 'قرارهای من' },
+  { id: 'services', icon: '◇', label: 'خدمات' },
+]
+
+export default function DashboardSidebar({ selectedView, onSelect, counts }) {
+  return (
+    <aside className="pt-[39px] max-md:order-2 max-md:pb-6 max-md:pt-0">
+      <p className="mb-[13px] px-3 text-[10px] text-[#a0a197] max-md:hidden">فضای کار</p>
+      <nav className="grid gap-1 max-md:flex max-md:rounded-[15px] max-md:border max-md:border-[#242820]/[0.07] max-md:bg-white max-md:p-1" aria-label="بخش‌های داشبورد">
+        {links.map((link) => (
+          <button
+            type="button"
+            className={`flex w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 px-3 py-3 text-right text-[11px] max-md:justify-center max-md:gap-1.5 max-md:px-2.5 max-md:py-2.5 max-md:text-[10px] ${selectedView === link.id ? 'bg-[#e8ede6] font-bold text-[#31483a]' : 'bg-transparent text-[#777a71] hover:bg-white/65'}`}
+            onClick={() => onSelect(link.id)}
+            key={link.id}
+          >
+            <span className="w-5 text-base max-md:w-auto">{link.icon}</span>
+            <span>{link.label}</span>
+            <span className="mr-auto text-[10px] text-[#a2a49b] max-md:mr-0">{counts[link.id]}</span>
+          </button>
+        ))}
+      </nav>
+      <GlassCard className="mt-11 rounded-[18px] bg-white p-4 max-md:hidden">
+        <span className="mb-3.5 grid size-[22px] place-items-center rounded-full bg-[#8a9e85] text-[11px] text-white">?</span>
+        <strong className="text-[10px]">نیاز به راهنمایی داری؟</strong>
+        <p className="mb-0 mt-2 text-[9px] leading-relaxed text-[#898b82]">قرارهایت را همین‌جا مدیریت کن.</p>
+      </GlassCard>
+    </aside>
+  )
+}

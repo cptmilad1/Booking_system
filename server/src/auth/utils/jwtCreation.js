@@ -15,8 +15,6 @@ function createAccessToken(user) {
 async function createRefreshToken(userId) {
   if (!process.env.JWT_REFRESH_SECRET) throw new Error('JWT_REFRESH_SECRET is not configured')
   const refreshToken = jwt.sign({ userId }, process.env.JWT_REFRESH_SECRET, { expiresIn: '7d' })
-  const hashedToken = await hashToken(refreshToken)
-  await pool.query(`INSERT INTO refresh_tokens (user_id, token_hash) VALUES ($1, $2)`, [userId, hashedToken])
   return refreshToken
 }
 
@@ -45,10 +43,11 @@ async function compareToken(token, hashedToken) {
 }
 
 function cookieOptions(sameSite) {
+  const isProduction = process.env.NODE_ENV === 'production'
   return {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production' && true,
-    sameSite : sameSite || 'none',
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : sameSite,
     path: '/',
   }
 }
