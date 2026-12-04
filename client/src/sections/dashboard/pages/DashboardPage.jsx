@@ -44,15 +44,19 @@ export default function DashboardPage() {
   }).format(new Date())
 
   return (
-    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-white font-vazirmatn text-[#242820] max-md:w-[calc(100%-36px)]" ref={root} dir="rtl">
-      <DashboardHeader user={user} onLogout={logout} onHome={() => setActivePage('intro')} />
-      <div className="grid flex-1 grid-cols-[220px_1fr] gap-[45px] max-md:flex max-md:flex-col max-md:gap-0">
-        <DashboardSidebar
-          selectedView={selectedView}
-          onSelect={setSelectedView}
-          counts={{ upcoming: upcomingBookings.length, services: services.length }}
-        />
-        <section className="min-w-0 py-[42px] pb-6 max-md:py-[30px] max-md:pb-4">
+    <main className="relative isolate min-h-screen overflow-hidden bg-gradient-to-br from-[#f7eee5] via-[#f0f3ed] to-[#e6eee8] font-vazirmatn text-[#242820]" ref={root} dir="rtl">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 size-[520px] rounded-full bg-[#e87532]/15 blur-[120px] max-md:-right-40 max-md:-top-28 max-md:size-[360px] " />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-36 size-[560px] rounded-full bg-[#78977a]/20 blur-[130px] max-md:-bottom-32 max-md:-left-40 max-md:size-[380px] " />
+      <div aria-hidden="true" className="pointer-events-none absolute left-[36%] top-[38%] size-[300px] rounded-full bg-[#f7d8bd]/25 blur-[110px] max-md:hidden " />
+      <div className="relative mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col max-md:w-[calc(100%-36px)]">
+        <DashboardHeader user={user} onLogout={logout} onHome={() => setActivePage('intro')} />
+        <div className="grid flex-1 grid-cols-[220px_1fr] gap-[45px] max-md:flex max-md:flex-col max-md:gap-0">
+          <DashboardSidebar
+            selectedView={selectedView}
+            onSelect={setSelectedView}
+            counts={{ upcoming: upcomingBookings.length, services: services.length }}
+          />
+          <section className="min-w-0 py-[42px] pb-6 max-md:py-[30px] max-md:pb-4">
           <div className="flex items-center justify-between" data-enter>
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-bold text-[#697468]">
@@ -86,12 +90,12 @@ export default function DashboardPage() {
             {selectedView === 'upcoming' ? (
               <BookingList bookings={upcomingBookings} services={services} isLoading={isLoading} error={error} onRetry={reload} />
             ) : error ? (
-              <div className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] border border-[#242820]/[0.06] bg-white p-5 text-center text-[11px] text-[#a9483e] shadow-[0_12px_36px_rgba(38,42,34,0.07)]">
+              <div className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] border border-white/60 bg-white/45 p-5 text-center text-[11px] text-[#a9483e] shadow-[0_12px_36px_rgba(38,42,34,0.07)] backdrop-blur-xl">
                 <p className="m-0">{error}</p>
                 <button type="button" className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#435c4b]" onClick={reload}>تلاش دوباره</button>
               </div>
             ) : isLoading ? (
-              <div className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] border border-[#242820]/[0.06] bg-white p-5 text-[11px] text-[#85877f] shadow-[0_12px_36px_rgba(38,42,34,0.07)]">
+              <div className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] border border-white/60 bg-white/45 p-5 text-[11px] text-[#85877f] shadow-[0_12px_36px_rgba(38,42,34,0.07)] backdrop-blur-xl">
                 <span className="size-2 rounded-full bg-[#81947c]" /> در حال دریافت خدمات...
               </div>
             ) : (
@@ -99,7 +103,7 @@ export default function DashboardPage() {
                 {services.length === 0
                   ? <p className="text-[11px] text-[#8b8d84]">فعلاً خدمتی برای نمایش وجود ندارد.</p>
                   : services.slice(0, 6).map((service) => (
-                    <article className="flex min-h-[68px] items-center gap-3 rounded-2xl border border-[#242820]/[0.06] bg-white p-[13px] shadow-[0_10px_30px_rgba(38,42,34,0.06)]" key={service.id}>
+                    <article className="flex min-h-[68px] items-center gap-3 rounded-2xl border border-white/60 bg-white/45 p-[13px] shadow-[0_10px_30px_rgba(38,42,34,0.06)] backdrop-blur-xl" key={service.id}>
                       <span className="grid size-[34px] place-items-center rounded-xl bg-[#e9eee7] text-[#435c4b]">◇</span>
                       <div className="grid gap-1">
                         <strong className="text-[11px]">{service.title}</strong>
@@ -112,7 +116,8 @@ export default function DashboardPage() {
             )}
           </section>
           <footer className="pt-8 text-center text-[9px] text-[#a0a197]">با خیال آسوده برنامه‌ریزی کن <span className="mr-1 text-[#879a81]">✦</span></footer>
-        </section>
+          </section>
+        </div>
       </div>
     </main>
   )

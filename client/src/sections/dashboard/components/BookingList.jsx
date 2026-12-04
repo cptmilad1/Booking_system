@@ -14,11 +14,11 @@ export default function BookingList({ bookings, services, isLoading, error, onRe
   const serviceById = new Map(services.map((service) => [service.id, service]))
 
   if (isLoading) {
-    return <GlassCard className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] bg-white/60 p-5 text-[11px] text-[#85877f]"><span className="size-2 rounded-full bg-[#81947c]" />در حال دریافت قرارها...</GlassCard>
+    return <GlassCard className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] bg-white/45 p-5 text-[11px] text-[#85877f] backdrop-blur-xl"><span className="size-2 rounded-full bg-[#81947c]" />در حال دریافت قرارها...</GlassCard>
   }
   if (error) {
     return (
-      <GlassCard className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] bg-white/60 p-5 text-center text-[11px] text-[#a9483e]">
+      <GlassCard className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] bg-white/45 p-5 text-center text-[11px] text-[#a9483e] backdrop-blur-xl">
         <p className="m-0">{error}</p>
         <button type="button" className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#435c4b]" onClick={onRetry}>تلاش دوباره</button>
       </GlassCard>
@@ -26,7 +26,7 @@ export default function BookingList({ bookings, services, isLoading, error, onRe
   }
   if (bookings.length === 0) {
     return (
-      <GlassCard className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] bg-white/60 p-5 text-center">
+      <GlassCard className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] bg-white/45 p-5 text-center backdrop-blur-xl">
         <span className="text-[25px] text-[#81947c]">◷</span>
         <strong className="text-xs">هنوز قراری نداری</strong>
         <p className="m-0 text-[10px] text-[#8a8c83]">وقتی قراری ثبت کنی، جزئیاتش اینجا نمایش داده می‌شود.</p>
@@ -40,7 +40,7 @@ export default function BookingList({ bookings, services, isLoading, error, onRe
         const startsAt = getBookingStart(booking.during)
         const service = serviceById.get(booking.service_id)
         return (
-          <GlassCard className="flex min-h-[83px] items-center gap-3 rounded-[17px] bg-white/70 p-3 max-md:gap-2.5 max-md:p-2.5" key={booking.id}>
+          <GlassCard className="flex min-h-[83px] items-center gap-3 rounded-[17px] bg-white/45 p-3 backdrop-blur-xl max-md:gap-2.5 max-md:p-2.5" key={booking.id}>
             <div className="grid size-12 shrink-0 content-center justify-items-center gap-0.5 rounded-[13px] bg-[#e9eee7] text-[#435c4b]">
               {startsAt && (
                 <>

@@ -2,7 +2,7 @@ import { GlassCard } from '../../../shared/components'
 
 export default function StatCard({ icon, label, value, note, accent = false }) {
   return (
-    <GlassCard className={`min-h-[138px] rounded-[18px] bg-white p-[17px] max-md:min-h-[118px] max-md:p-3 ${accent ? 'border-[#e87532]/20' : ''}`} data-enter>
+    <GlassCard className={`min-h-[138px] rounded-[18px] bg-white/45 p-[17px] backdrop-blur-xl max-md:min-h-[118px] max-md:p-3 ${accent ? 'border-[#e87532]/20' : ''}`} data-enter>
       <div className="flex items-center justify-between">
         <span className="grid size-[29px] place-items-center rounded-[10px] bg-[#dee7da]/75 text-sm text-[#435c4b]">{icon}</span>
         <span className="text-[9px] text-[#a0a197] max-md:hidden">{note}</span>

@@ -9,7 +9,7 @@ export default function DashboardSidebar({ selectedView, onSelect, counts }) {
   return (
     <aside className="pt-[39px] max-md:order-2 max-md:pb-6 max-md:pt-0">
       <p className="mb-[13px] px-3 text-[10px] text-[#a0a197] max-md:hidden">فضای کار</p>
-      <nav className="grid gap-1 max-md:flex max-md:rounded-[15px] max-md:border max-md:border-[#242820]/[0.07] max-md:bg-white max-md:p-1" aria-label="بخش‌های داشبورد">
+      <nav className="grid gap-1 max-md:flex max-md:rounded-[15px] max-md:border max-md:border-[#242820]/[0.07] max-md:bg-white/40 max-md:p-1 max-md:backdrop-blur-xl" aria-label="بخش‌های داشبورد">
         {links.map((link) => (
           <button
             type="button"
@@ -23,7 +23,7 @@ export default function DashboardSidebar({ selectedView, onSelect, counts }) {
           </button>
         ))}
       </nav>
-      <GlassCard className="mt-11 rounded-[18px] bg-white p-4 max-md:hidden">
+      <GlassCard className="mt-11 rounded-[18px] bg-white/45 p-4 backdrop-blur-xl max-md:hidden">
         <span className="mb-3.5 grid size-[22px] place-items-center rounded-full bg-[#8a9e85] text-[11px] text-white">?</span>
         <strong className="text-[10px]">نیاز به راهنمایی داری؟</strong>
         <p className="mb-0 mt-2 text-[9px] leading-relaxed text-[#898b82]">قرارهایت را همین‌جا مدیریت کن.</p>
