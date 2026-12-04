@@ -1,14 +1,15 @@
+require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
+
 const express = require('express');
 const app = express();
+const authRouter = require('./auth/router/router');
+const router = require('../src/router/router')
 
 app.use(express.json());
 app.use(express.urlencoded())
 
-const authRouter = require('./auth/router/router');
 app.use('/auth', authRouter);
-
-const allRoutes = require('../src/router/router')
-app.use('/', allRoutes)
+app.use('/', router);
 
 
 app.listen(process.env.PORT || 3000, () => {

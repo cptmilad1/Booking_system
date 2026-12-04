@@ -1,4 +1,7 @@
 const bcrypt = require('bcrypt')
+const crypto = require('crypto')
+const jwt = require('jsonwebtoken')
+const pool = require('../../db/base/pool')
 
 function createAccessToken(user) {
   if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is not configured')
@@ -9,12 +12,16 @@ function createAccessToken(user) {
   )
 }
 
-function createRefreshToken(userId) {
+async function createRefreshToken(userId) {
+  await pool.query(`DELETE FROM refresh_tokens WHERE user_id = $1`, [userId])
   if (!process.env.JWT_REFRESH_SECRET) throw new Error('JWT_REFRESH_SECRET is not configured')
-  return jwt.sign({ userId }, process.env.JWT_REFRESH_SECRET, { expiresIn: '7d' })
+  const refreshToken = jwt.sign({ userId }, process.env.JWT_REFRESH_SECRET, { expiresIn: '7d' })
+  const hashedToken = await hashToken(refreshToken)
+  await pool.query(`INSERT INTO refresh_tokens (user_id, token_hash) VALUES ($1, $2)`, [userId, hashedToken])
+  return refreshToken
 }
 
-function verifyRefreshToken(token) {
+async function verifyRefreshToken(token) {
   if (!process.env.JWT_REFRESH_SECRET) throw new Error('JWT_REFRESH_SECRET is not configured')
   try {
     const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET)
@@ -58,8 +65,7 @@ function setAuthCookies(res, accessToken, refreshToken) {
 }
 
 async function createVerificationCode() {
-    const code = await crypto.randomInt(0, 1_000_000).toString().padStart(6, '0')
-    return code
+    return crypto.randomInt(0, 1_000_000).toString().padStart(6, '0')
 }
 
 function clearAuthCookies(res) {

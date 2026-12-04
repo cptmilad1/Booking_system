@@ -1,5 +1,5 @@
 const express = require('express');
-const { validate } = require('../schema/loginSchema');
+const { validate } = require('../middlewares/validator');
 const signupSchema = require('../schema/signupSchema');
 const loginSchema = require('../schema/loginSchema');
 const { signUp, login, verifyCode, logout, refreshToken, getAllUsers, getUserById, updateUser, deleteUser } = require('../controllers/userController');

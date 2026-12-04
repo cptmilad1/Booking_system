@@ -1,12 +1,11 @@
+require('dotenv').config({ path: require('path').resolve(__dirname, '../../../../.env') });
 const crypto = require('crypto')
+const nodeMailer = require('nodemailer')
 
 function createVerificationCode() {
     return crypto.randomInt(0, 1_000_000).toString().padStart(6, '0')
 }
 
-require('../../../config/loadEnv')
-
-const nodeMailer = require('nodemailer')
 
 function createTransporter() {
     const requiredSettings = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASSWORD', 'APP_URL']

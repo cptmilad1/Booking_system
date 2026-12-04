@@ -2,42 +2,49 @@ const AppError = require('../../handlers/appError')
 const Report = require('../../handlers/reporter')
 const pool = require('../../db/base/pool')
 const {createAccessToken, createHash, createVerificationCode, createRefreshToken, setAuthCookies, compareToken, clearAuthCookies, verifyRefreshToken} = require('../utils/jwtCreation')
-const sendVerificationEmail = require('../utils/emailVerification')
+const {sendVerificationEmail} = require('../utils/emailVerification')
 
 function normlizeEmail(params){
     return params.toLowerCase()
 }
 
-async function signUp(req, res){
-    const {name, email, password, phone} = req.body
-    const normEmail = normlizeEmail(email)
-    const hash = createHash(password)
-
-    const user = await pool.query(`INSERT INTO users (name, email, password_hash, phone)
-        VALUES($1, $2, $3, $4)`, [name, normEmail, hash, phone])
-    if(user.rowCount == 0) throw new AppError(404, "Cannot Add User!")
-    
-    let verification = null
-    let codeStored = false
-    for (let attempt = 0; attempt < 10 && !codeStored; attempt += 1) {
-        verification = createVerificationCode()
-        const codeResult = await pool.query(
-          `insert into verify_token (user_id, token, expire_at)
-           values($1, $2, NOW() + INTERVAL '15 minutes')
-           on conflict (token) do nothing
-           returning token`,
-          [user.id, verification],
-        )
-        codeStored = codeResult.rowCount === 1
-      }
-    if (!codeStored) throw new AppError(503, 'Could not generate a unique email verification code.')
-    await sendVerificationEmail(email, verification)
-    return Report(201, 'Signup successfully', {user : user.rows[0]}, res)
+async function signUp(req, res, next){
+    try{
+        const {name, email, password, phone} = req.body
+        const normEmail = normlizeEmail(email)
+        const hash = createHash(password)
+        const user = await pool.query(`INSERT INTO users (name, email, password_hash, phone)
+            VALUES($1, $2, $3, $4) RETURNING id`, [name, normEmail, hash, phone])
+        if(user.rowCount == 0) throw new AppError(404, "Cannot Add User!")
+        try{
+            let verification = null
+            let codeStored = false
+            for (let attempt = 0; attempt < 10 && !codeStored; attempt += 1) {
+            verification = await createVerificationCode()
+            const codeResult = await pool.query(
+                `insert into verify_token (user_id, token, expire_at)
+                values($1, $2, NOW() + INTERVAL '15 minutes')
+                on conflict (token) do nothing
+                returning token`,
+                [user.rows[0].id, verification],
+                    )
+            codeStored = codeResult.rowCount === 1
+                }
+            if (!codeStored) throw new AppError(503, 'Could not generate a unique email verification code.')
+            await sendVerificationEmail(email, verification)
+        }catch(err){
+            next(err)
+            }
+        return Report(201, 'Signup successfully', {user : user.rows[0]}, res)
+        }catch(err){
+            next(err)
+        }
 }
 
 async function verifyCode(req, res) {
     let {code} = req.body
     const token = await pool.query(`SELECT * FROM verify_token WHERE token = $1`, [code])
+    const user = await pool.query(`SELECT * FROM users WHERE id = $1`, [token.rows[0].user_id])
     if(token.rowCount == 0) throw new AppError(404, "Invalid verification code!")
     if(token.rows[0].expire_at < new Date()) throw new AppError(400, "Verification code expired!")
     if(token.rows[0].is_verified) throw new AppError(400, "Verification code already used!")

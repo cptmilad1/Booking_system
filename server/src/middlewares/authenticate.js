@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken')
-const pool = require('../../db/base/pool')
+const pool = require('../db/base/pool')
 
 const authentication = async(req,res,next)=>{
     try{
