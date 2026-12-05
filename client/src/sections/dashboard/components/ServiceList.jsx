@@ -1,0 +1,58 @@
+import { useState } from 'react'
+
+function ServiceRow({ service, user, bookingId, onBook }) {
+  const [startAt, setStartAt] = useState('')
+
+  return (
+    <article className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/60 bg-white/45 p-[13px] shadow-[0_10px_30px_rgba(38,42,34,0.06)] backdrop-blur-xl">
+      <span className="grid size-[34px] place-items-center rounded-xl bg-[#e9eee7] text-[#435c4b]">◇</span>
+      <div className="grid min-w-[120px] gap-1">
+        <strong className="text-[11px]">{service.title}</strong>
+        <span className="text-[9px] text-[#898b82]">{service.duration_min} دقیقه</span>
+      </div>
+      <span className="mr-auto text-[10px] text-[#686e63]">
+        {new Intl.NumberFormat('fa-IR').format(service.price_cents)} سنت
+      </span>
+      {user?.role === 'customer' && (
+        <form
+          className="flex w-full flex-wrap items-center gap-2"
+          onSubmit={(event) => {
+            event.preventDefault()
+            onBook(service.id, startAt)
+          }}
+        >
+          <label className="sr-only" htmlFor={`booking-time-${service.id}`}>زمان رزرو {service.title}</label>
+          <input
+            id={`booking-time-${service.id}`}
+            className="h-9 min-w-[190px] flex-1 rounded-lg border border-[#242820]/10 bg-white/80 px-2 text-[10px] text-[#242820]"
+            type="datetime-local"
+            value={startAt}
+            onChange={(event) => setStartAt(event.target.value)}
+            required
+          />
+          <button
+            type="submit"
+            disabled={bookingId === service.id}
+            className="h-9 cursor-pointer rounded-lg border-0 bg-[#435c4b] px-3 text-[10px] font-bold text-white disabled:opacity-60"
+          >
+            {bookingId === service.id ? 'در حال ثبت...' : 'رزرو خدمت'}
+          </button>
+        </form>
+      )}
+    </article>
+  )
+}
+
+export default function ServiceList({ services, user, bookingId, onBook }) {
+  if (services.length === 0) {
+    return <p className="text-[11px] text-[#8b8d84]">فعلاً خدمتی برای نمایش وجود ندارد.</p>
+  }
+
+  return (
+    <div className="grid gap-2.5">
+      {services.slice(0, 6).map((service) => (
+        <ServiceRow key={service.id} service={service} user={user} bookingId={bookingId} onBook={onBook} />
+      ))}
+    </div>
+  )
+}

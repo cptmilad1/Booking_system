@@ -1,16 +1,33 @@
-# React + Vite
+# سامانه‌ی رزرو
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## راه‌اندازی
 
-Currently, two official plugins are available:
+1. وابستگی‌های ریشه، کلاینت و سرور را نصب کنید:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+   ```sh
+   npm install
+   npm install --prefix client
+   npm install --prefix server
+   ```
 
-## React Compiler
+2. فایل `.env.example` را به `.env` کپی کنید، مقدارهای دیتابیس و کلیدهای JWT را تنظیم کنید و schema موجود در `server/src/db/schema/schema.sql` را روی PostgreSQL اجرا کنید. برای ثبت‌نام و تأیید ایمیل، تنظیمات SMTP را هم وارد کنید.
+3. سرویس‌ها را از ریشه‌ی پروژه اجرا کنید:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+   ```sh
+   npm run dev
+   ```
 
-## Expanding the ESLint configuration
+کلاینت روی پورت 5173 و API و Socket.IO روی پورتی که در `PORT` مشخص شده اجرا می‌شوند. در توسعه، Vite درخواست‌های API و Socket.IO را به پورت 4000 پراکسی می‌کند.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ساختار و نشست کاربر
+
+صفحات در `client/src/sections` و کد مشترک در `client/src/shared` نگهداری می‌شوند. مسیرها با React Router، وضعیت رابط با Zustand، فرم‌ها با React Hook Form و انیمیشن ورود صفحه با GSAP مدیریت می‌شوند. Tailwind CSS برای استایل‌دهی استفاده شده است.
+
+اطلاعات نمایشی کاربر در localStorage نگهداری می‌شود؛ access و refresh token فقط در کوکی‌های HttpOnly بک‌اند هستند. تغییرهای رزرو به کاربران مرتبط از طریق Socket.IO می‌رسند.
+
+برای بررسی کلاینت:
+
+```sh
+npm run lint --prefix client
+npm run build --prefix client
+```

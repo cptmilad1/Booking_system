@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { ActionButton, Brand, GlassCard } from '../../../shared/components'
 import { useGsapEntrance } from '../../../shared/hooks'
 import { useAppStore } from '../../../shared/store/useAppStore'
@@ -6,13 +7,14 @@ import { introHighlights, toPersianDigits } from '../utils/highlights'
 
 export default function IntroPage() {
   const root = useRef(null)
-  const setActivePage = useAppStore((state) => state.setActivePage)
+  const navigate = useNavigate()
+  const user = useAppStore((state) => state.user)
   const setAuthView = useAppStore((state) => state.setAuthView)
   useGsapEntrance(root)
 
   const openAuth = (view = 'signup') => {
     setAuthView(view)
-    setActivePage('auth')
+    navigate(user ? '/dashboard' : '/auth')
   }
 
   return (

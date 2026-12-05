@@ -54,6 +54,13 @@ function send(res, status, message, data) {
   return Report(status, message, data, res)
 }
 
+function emitBookingUpdate(req, event, booking) {
+  const io = req.app.get('io')
+  if (!io || !booking) return
+  const userIds = new Set([booking.customer_id, booking.provider_id])
+  userIds.forEach((userId) => io.to(`user:${userId}`).emit(event, booking))
+}
+
 function notFound(message) {
   throw new AppError(404, message)
 }
@@ -382,6 +389,7 @@ async function createBooking(req, res) {
       [serviceId, req.user.userId, start, notes],
     )
     if (!result.rowCount) throw new AppError(409, 'Service is not available at this time.')
+    emitBookingUpdate(req, 'booking:created', result.rows[0])
     return send(res, 201, 'Booking created successfully.', result.rows[0])
   } catch (error) {
     if (error.code === '23P01') throw new AppError(409, 'This time is no longer available.')
@@ -415,6 +423,7 @@ async function updateBooking(req, res) {
     values,
   )
   if (!result.rowCount) notFound('Booking not found or cannot be changed.')
+  emitBookingUpdate(req, 'booking:updated', result.rows[0])
   return send(res, 200, 'Booking updated successfully.', result.rows[0])
 }
 

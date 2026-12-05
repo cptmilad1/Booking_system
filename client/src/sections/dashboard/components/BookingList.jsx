@@ -10,7 +10,7 @@ const statusClassNames = {
   completed: 'bg-[#edf1f5] text-[#637a91]',
 }
 
-export default function BookingList({ bookings, services, isLoading, error, onRetry }) {
+export default function BookingList({ bookings, services, isLoading, error, onRetry, onCancel, user }) {
   const serviceById = new Map(services.map((service) => [service.id, service]))
 
   if (isLoading) {
@@ -54,6 +54,15 @@ export default function BookingList({ bookings, services, isLoading, error, onRe
               <span className="text-[9px] text-[#8c8e85]">{startsAt ? `${formatDate(startsAt)}، ساعت ${formatTime(startsAt)}` : 'زمان قرار ثبت شده'}</span>
             </div>
             <span className={`mr-auto whitespace-nowrap rounded-full px-2.5 py-1.5 text-[9px] max-md:px-2 max-md:text-[8px] ${statusClassNames[booking.status] || 'bg-[#f0f0ec] text-[#777a71]'}`}>{getBookingStatus(booking.status)}</span>
+            {user?.role === 'customer' && String(booking.customer_id) === String(user.id) && ['pending', 'confirmed'].includes(booking.status) && (
+              <button
+                type="button"
+                className="cursor-pointer border-0 bg-transparent text-[9px] font-bold text-[#a9483e]"
+                onClick={() => onCancel(booking.id)}
+              >
+                لغو
+              </button>
+            )}
             <span className="text-[15px] text-[#9ca196] max-md:hidden" aria-hidden="true">←</span>
           </GlassCard>
         )

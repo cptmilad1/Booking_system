@@ -5,7 +5,13 @@ import tailwindcss from "@tailwindcss/vite"
 export default defineConfig({
   plugins: [react(),tailwindcss()],
   server: {
+    port: 5173,
+    host : true,
     proxy: {
+      '/socket.io': {
+        target: 'http://localhost:4000',
+        ws: true,
+      },
       '/auth': 'http://localhost:4000',
       '/provider_profiles': 'http://localhost:4000',
       '/services': 'http://localhost:4000',

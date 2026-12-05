@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ActionButton, Brand } from '../../../shared/components'
 import { useGsapEntrance } from '../../../shared/hooks'
 import { useAppStore } from '../../../shared/store/useAppStore'
@@ -9,7 +10,7 @@ export default function AuthPage() {
   const root = useRef(null)
   const authView = useAppStore((state) => state.authView)
   const setAuthView = useAppStore((state) => state.setAuthView)
-  const setActivePage = useAppStore((state) => state.setActivePage)
+  const navigate = useNavigate()
   const auth = useAuthForm()
   useGsapEntrance(root)
 
@@ -21,8 +22,8 @@ export default function AuthPage() {
   return (
     <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-white font-vazirmatn text-[#242820] max-md:w-[calc(100%-36px)]" ref={root} dir="rtl">
       <header className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#242820]/10 max-md:h-[66px]" data-enter>
-        <button className="border-0 bg-transparent p-0" onClick={() => setActivePage('intro')} aria-label="بازگشت به صفحه‌ی معرفی"><Brand /></button>
-        <button className="cursor-pointer rounded-xl border border-[#242820]/10 bg-white px-4 py-2.5 text-[12px] font-bold shadow-sm" onClick={() => setActivePage('intro')}>بازگشت به خانه</button>
+        <button className="border-0 bg-transparent p-0" onClick={() => navigate('/intro')} aria-label="بازگشت به صفحه‌ی معرفی"><Brand /></button>
+        <button className="cursor-pointer rounded-xl border border-[#242820]/10 bg-white px-4 py-2.5 text-[12px] font-bold shadow-sm" onClick={() => navigate('/intro')}>بازگشت به خانه</button>
       </header>
       <section className="grid flex-1 grid-cols-[0.9fr_1fr] items-center gap-[8%] px-[3%] py-[43px] pb-[60px] max-md:grid-cols-1 max-md:gap-[15px] max-md:px-0 max-md:py-6 max-md:pb-10">
         <div className="relative flex min-h-[460px] flex-col justify-center overflow-hidden max-md:min-h-0 max-md:px-0.5 max-md:pt-3" data-enter>
@@ -66,7 +67,12 @@ export default function AuthPage() {
               </button>
             </p>
           )}
-          <ActionButton tint="#ffffff" className="mt-3 w-full border border-[#242820]/10" onClick={() => setActivePage('intro')}>صفحه‌ی معرفی</ActionButton>
+          {authView === 'login' && !auth.isVerifying && (
+            <Link className="mt-3 block text-center text-[11px] font-bold text-[#435c4b]" to="/forgot-password">
+              رمز عبورت را فراموش کرده‌ای؟
+            </Link>
+          )}
+          <ActionButton tint="#ffffff" className="mt-3 w-full border border-[#242820]/10" onClick={() => navigate('/intro')}>صفحه‌ی معرفی</ActionButton>
         </div>
       </section>
     </main>

@@ -12,7 +12,7 @@ http.interceptors.response.use(
     const message = error.response?.data?.msg
       || error.response?.data?.message
       || 'درخواست انجام نشد. دوباره تلاش کنید.'
-    return Promise.reject(new Error(message))
+    return Promise.reject(Object.assign(new Error(message), { status: error.response?.status }))
   },
 )
 

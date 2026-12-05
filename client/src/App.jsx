@@ -1,24 +1,65 @@
-import { lazy, Suspense, useLayoutEffect } from 'react'
+import { useEffect } from 'react'
 import { useAppStore } from './shared/store/useAppStore'
+import { authApi } from './sections/auth/api/authApi'
+import Routers from './sections/router/router'
 
-const IntroPage = lazy(() => import('./sections/intro/pages/IntroPage'))
-const AuthPage = lazy(() => import('./sections/auth/pages/AuthPage'))
-const DashboardPage = lazy(() => import('./sections/dashboard/pages/DashboardPage'))
+export default function App() {
+  const setUser = useAppStore((state) => state.setUser)
+  const clearUser = useAppStore((state) => state.clearUser)
+  const setAuthReady = useAppStore((state) => state.setAuthReady)
+  const setAuthError = useAppStore((state) => state.setAuthError)
 
-const App = () => {
-  const activePage = useAppStore((state) => state.activePage)
+  useEffect(() => {
+    let active = true
 
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0)
-  }, [activePage])
+    async function restoreSession() {
+      try {
+        const result = await authApi.me()
+        if (active) {
+          setUser(result.user)
+          setAuthError('')
+        }
+      } catch (sessionError) {
+        if (sessionError.status !== 401) {
+          if (active) {
+            clearUser()
+            setAuthError(sessionError.message)
+          }
+          return
+        }
+        try {
+          await authApi.refresh()
+          const result = await authApi.me()
+          if (active) {
+            setUser(result.user)
+            setAuthError('')
+          }
+        } catch (refreshError) {
+          if (active) {
+            clearUser()
+            setAuthError(refreshError.status === 401 ? '' : refreshError.message)
+          }
+        }
+      } finally {
+        if (active) setAuthReady(true)
+      }
+    }
 
+    restoreSession()
+    return () => {
+      active = false
+    }
+  }, [clearUser, setAuthError, setAuthReady, setUser])
+
+  const authError = useAppStore((state) => state.authError)
   return (
-    <Suspense fallback={<main className="min-h-screen bg-white" aria-label="در حال بارگذاری" />}>
-      {activePage === 'auth' && <AuthPage />}
-      {activePage === 'dashboard' && <DashboardPage />}
-      {activePage === 'intro' && <IntroPage />}
-    </Suspense>
-  );
+    <>
+      <Routers />
+      {authError && (
+        <p className="fixed inset-x-4 top-4 z-50 mx-auto max-w-xl rounded-xl bg-[#fff3ea] px-4 py-3 text-center text-xs text-[#a9483e] shadow" role="alert">
+          بررسی نشست انجام نشد: {authError}
+        </p>
+      )}
+    </>
+  )
 }
- 
-export default App;
