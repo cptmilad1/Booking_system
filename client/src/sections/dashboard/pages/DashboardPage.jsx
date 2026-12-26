@@ -97,16 +97,16 @@ export default function DashboardPage() {
               </h1>
               <p className="m-0 text-[11px] text-[#85877f]">نگاهی به برنامه‌ها و قرارهایت بینداز.</p>
             </div>
-            <div className="text-[76px] font-extrabold text-[#5e785f]/[0.11] max-md:text-[55px]" aria-hidden="true">ن</div>
+            <div className="text-[76px] font-extrabold text-[#7157f5]/[0.12] max-md:text-[55px]" aria-hidden="true">ن</div>
           </div>
 
           {actionError && <p className="mt-4 text-[11px] leading-relaxed text-[#a9483e]" role="alert">{actionError}</p>}
           {connectionError && <p className="mt-2 text-[10px] leading-relaxed text-[#8a795c]" role="status">{connectionError}</p>}
 
           <div className="mt-[27px] grid grid-cols-3 gap-[13px] max-md:mt-[21px] max-md:gap-2">
-            <StatCard icon="◷" label="قرارهای پیش‌رو" value={isLoading ? '—' : upcomingBookings.length} note="قرارهای فعال" accent />
-            <StatCard icon="◇" label="خدمات در دسترس" value={isLoading ? '—' : services.length} note="برای انتخاب" />
-            <StatCard icon="✓" label="قرارهای تکمیل‌شده" value={isLoading ? '—' : bookings.filter((item) => item.status === 'completed').length} note="تا امروز" />
+            <StatCard icon="◷" label="قرارهای پیش‌رو" value={isLoading ? '—' : upcomingBookings.length} note="قرارهای فعال" accent tone="violet" />
+            <StatCard icon="✦" label="خدمات در دسترس" value={isLoading ? '—' : services.length} note="برای انتخاب" tone="cyan" />
+            <StatCard icon="✓" label="قرارهای تکمیل‌شده" value={isLoading ? '—' : bookings.filter((item) => item.status === 'completed').length} note="تا امروز" tone="coral" />
           </div>
 
           <section className="mt-[35px] max-md:mt-[29px]" data-enter>
