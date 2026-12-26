@@ -8,6 +8,7 @@ export default function App() {
   const clearUser = useAppStore((state) => state.clearUser)
   const setAuthReady = useAppStore((state) => state.setAuthReady)
   const setAuthError = useAppStore((state) => state.setAuthError)
+  const theme = useAppStore((state) => state.theme)
 
   useEffect(() => {
     let active = true
@@ -53,13 +54,13 @@ export default function App() {
 
   const authError = useAppStore((state) => state.authError)
   return (
-    <>
+    <div className={`app-root min-h-screen ${theme === 'dark' ? 'dark' : ''}`} data-theme={theme}>
       <Routers />
       {authError && (
         <p className="fixed inset-x-4 top-4 z-50 mx-auto max-w-xl rounded-xl bg-[#fff3ea] px-4 py-3 text-center text-xs text-[#a9483e] shadow" role="alert">
           بررسی نشست انجام نشد: {authError}
         </p>
       )}
-    </>
+    </div>
   )
 }
