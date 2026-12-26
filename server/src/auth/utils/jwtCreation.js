@@ -6,9 +6,9 @@ const pool = require('../../db/base/pool')
 function createAccessToken(user) {
   if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is not configured')
   return jwt.sign(
-    { userId: user.id, role: user.role},
+    { userId: user.id, role: user.role },
     process.env.JWT_SECRET,
-    { expiresIn: '1d' },
+    { expiresIn: '15m' },
   )
 }
 
@@ -19,7 +19,6 @@ async function createRefreshToken(userId) {
 }
 
 async function verifyRefreshToken(token) {
-  //need to delete the refresh token from the database after it is used to prevent reuse
   if (!process.env.JWT_REFRESH_SECRET) throw new Error('JWT_REFRESH_SECRET is not configured')
   try {
     const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET)
@@ -30,16 +29,15 @@ async function verifyRefreshToken(token) {
 }
 
 async function hashToken(token) {
-  const hashed = await crypto.createHash('sha256').update(token).digest('hex')
-  return hashed
+  return crypto.createHash('sha256').update(token).digest('hex')
 }
+
 async function createHash(params) {
-  const hash = await bcrypt.hash(params, 10)
-  return hash
+  return bcrypt.hash(params, 10)
 }
+
 async function compareToken(token, hashedToken) {
-  const compare = await bcrypt.compare(token, hashedToken)
-  return compare
+  return bcrypt.compare(token, hashedToken)
 }
 
 function cookieOptions(sameSite) {
@@ -64,7 +62,7 @@ function setAuthCookies(res, accessToken, refreshToken) {
 }
 
 async function createVerificationCode() {
-    return crypto.randomInt(0, 1_000_000).toString().padStart(6, '0')
+  return crypto.randomInt(0, 1_000_000).toString().padStart(6, '0')
 }
 
 function clearAuthCookies(res) {
