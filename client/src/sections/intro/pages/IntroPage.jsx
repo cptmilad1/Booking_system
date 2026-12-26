@@ -20,7 +20,7 @@ export default function IntroPage() {
 
   return (
     <main
-      className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-[#f5f6fc] font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]"
+      className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-transparent font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]"
       ref={root}
       dir="rtl"
     >
