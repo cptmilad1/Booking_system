@@ -30,7 +30,7 @@ export default function ResetPasswordPage() {
   })
 
   return (
-    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-[#f5f6fc] font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]" dir="rtl">
+    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-transparent font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]" dir="rtl">
       <header className="flex h-[76px] items-center justify-between border-b border-[#242820]/10">
         <Link to="/intro" aria-label="بازگشت به خانه"><Brand /></Link>
         <div className="flex items-center gap-3"><ThemeToggle /><Link className="text-xs font-bold text-[#7157f5]" to="/auth">بازگشت به ورود</Link></div>
