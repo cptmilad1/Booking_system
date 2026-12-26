@@ -13,7 +13,7 @@ export default function DashboardSidebar({ selectedView, onSelect, counts }) {
         {links.map((link) => (
           <button
             type="button"
-            className={`flex w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 px-3 py-3 text-right text-[11px] max-md:justify-center max-md:gap-1.5 max-md:px-2.5 max-md:py-2.5 max-md:text-[10px] ${selectedView === link.id ? 'bg-[#e8ede6] font-bold text-[#31483a]' : 'bg-transparent text-[#777a71] hover:bg-white/65'}`}
+            className={`flex w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 px-3 py-3 text-right text-[11px] max-md:justify-center max-md:gap-1.5 max-md:px-2.5 max-md:py-2.5 max-md:text-[10px] ${selectedView === link.id ? 'bg-[#eeeaff] font-bold text-[#31483a]' : 'bg-transparent text-[#777a71] hover:bg-[#7157f5]/[0.06]'}`}
             onClick={() => onSelect(link.id)}
             key={link.id}
           >
@@ -23,7 +23,7 @@ export default function DashboardSidebar({ selectedView, onSelect, counts }) {
           </button>
         ))}
       </nav>
-      <GlassCard className="mt-11 rounded-[18px] bg-white/45 p-4 backdrop-blur-xl max-md:hidden">
+      <GlassCard className="mt-11 rounded-[20px] border border-[#7157f5]/10 bg-white/65 p-4 backdrop-blur-xl max-md:hidden">
         <span className="mb-3.5 grid size-[22px] place-items-center rounded-full bg-[#8a9e85] text-[11px] text-white">?</span>
         <strong className="text-[10px]">نیاز به راهنمایی داری؟</strong>
         <p className="mb-0 mt-2 text-[9px] leading-relaxed text-[#898b82]">قرارهایت را همین‌جا مدیریت کن.</p>
