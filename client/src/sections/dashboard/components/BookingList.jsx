@@ -20,7 +20,7 @@ export default function BookingList({ bookings, services, isLoading, error, onRe
     return (
       <GlassCard className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] bg-white/45 p-5 text-center text-[11px] text-[#a9483e] backdrop-blur-xl">
         <p className="m-0">{error}</p>
-        <button type="button" className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#435c4b]" onClick={onRetry}>تلاش دوباره</button>
+        <button type="button" className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#7157f5]" onClick={onRetry}>تلاش دوباره</button>
       </GlassCard>
     )
   }
@@ -40,8 +40,8 @@ export default function BookingList({ bookings, services, isLoading, error, onRe
         const startsAt = getBookingStart(booking.during)
         const service = serviceById.get(booking.service_id)
         return (
-          <GlassCard className="flex min-h-[83px] items-center gap-3 rounded-[17px] bg-white/45 p-3 backdrop-blur-xl max-md:gap-2.5 max-md:p-2.5" key={booking.id}>
-            <div className="grid size-12 shrink-0 content-center justify-items-center gap-0.5 rounded-[13px] bg-[#e9eee7] text-[#435c4b]">
+          <GlassCard className="flex min-h-[83px] items-center gap-3 rounded-[19px] border border-white/70 bg-white/65 p-3 backdrop-blur-xl max-md:gap-2.5 max-md:p-2.5" key={booking.id}>
+            <div className="grid size-12 shrink-0 content-center justify-items-center gap-0.5 rounded-[13px] bg-[#eeeaff] text-[#7157f5]">
               {startsAt && (
                 <>
                   <strong className="text-[15px]">{new Intl.DateTimeFormat('fa-IR', { day: 'numeric' }).format(new Date(startsAt))}</strong>
