@@ -4,8 +4,8 @@ function ServiceRow({ service, user, bookingId, onBook }) {
   const [startAt, setStartAt] = useState('')
 
   return (
-    <article className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/60 bg-white/45 p-[13px] shadow-[0_10px_30px_rgba(38,42,34,0.06)] backdrop-blur-xl">
-      <span className="grid size-[34px] place-items-center rounded-xl bg-[#e9eee7] text-[#435c4b]">◇</span>
+    <article className="flex flex-wrap items-center gap-3 rounded-[20px] border border-white/70 bg-white/65 shadow-[0_16px_38px_rgba(54,48,112,0.08)] p-[13px] shadow-[0_10px_30px_rgba(38,42,34,0.06)] backdrop-blur-xl">
+      <span className="grid size-[34px] place-items-center rounded-xl bg-[#eeeaff] text-[#7157f5]">◇</span>
       <div className="grid min-w-[120px] gap-1">
         <strong className="text-[11px]">{service.title}</strong>
         <span className="text-[9px] text-[#898b82]">{service.duration_min} دقیقه</span>
@@ -33,7 +33,7 @@ function ServiceRow({ service, user, bookingId, onBook }) {
           <button
             type="submit"
             disabled={bookingId === service.id}
-            className="h-9 cursor-pointer rounded-lg border-0 bg-[#435c4b] px-3 text-[10px] font-bold text-white disabled:opacity-60"
+            className="h-9 cursor-pointer rounded-lg border-0 bg-[#7157f5] px-3 text-[10px] font-bold text-white disabled:opacity-60"
           >
             {bookingId === service.id ? 'در حال ثبت...' : 'رزرو خدمت'}
           </button>
