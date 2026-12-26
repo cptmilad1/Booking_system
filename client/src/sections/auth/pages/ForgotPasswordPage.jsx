@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { ActionButton, Brand, GlassCard } from '../../../shared/components'
 import { authApi } from '../api/authApi'
+import ThemeToggle from '../../../shared/components/ThemeToggle'
 
 export default function ForgotPasswordPage() {
   const [message, setMessage] = useState('')
@@ -25,10 +26,10 @@ export default function ForgotPasswordPage() {
   })
 
   return (
-    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-white font-vazirmatn text-[#242820] max-md:w-[calc(100%-36px)]" dir="rtl">
+    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-[#f5f6fc] font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]" dir="rtl">
       <header className="flex h-[76px] items-center justify-between border-b border-[#242820]/10">
         <Link to="/intro" aria-label="بازگشت به خانه"><Brand /></Link>
-        <Link className="text-xs font-bold text-[#435c4b]" to="/auth">بازگشت به ورود</Link>
+        <div className="flex items-center gap-3"><ThemeToggle /><Link className="text-xs font-bold text-[#7157f5]" to="/auth">بازگشت به ورود</Link></div>
       </header>
       <section className="grid flex-1 place-items-center py-10">
         <GlassCard className="w-full max-w-[440px] rounded-[26px] bg-white p-[30px] max-sm:p-5">
