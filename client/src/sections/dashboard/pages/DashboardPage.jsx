@@ -23,7 +23,7 @@ export default function DashboardPage() {
   const clearUser = useAppStore((state) => state.clearUser)
   const selectedView = useDashboardStore((state) => state.selectedView)
   const setSelectedView = useDashboardStore((state) => state.setSelectedView)
-  const { bookings, services, isLoading, error, reload } = useDashboardData()
+  const { bookings, services, isLoading, error, reload } = useDashboardData(user)
   const connectionError = useBookingUpdates(reload)
   useGsapEntrance(root)
 
@@ -75,11 +75,11 @@ export default function DashboardPage() {
   }).format(new Date())
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden font-vazirmatn text-[#242820]" ref={root} dir="rtl">
+    <main className="relative isolate min-h-screen overflow-hidden font-vazirmatn text-[#24243a]" ref={root} dir="rtl">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col max-md:w-[calc(100%-36px)]">
+      <div className="relative mx-auto flex min-h-screen w-[min(1240px,calc(100%-64px))] flex-col max-md:w-[calc(100%-36px)]">
         <DashboardHeader user={user} onLogout={logout} onHome={() => navigate('/intro')} />
-        <div className="grid flex-1 grid-cols-[220px_1fr] gap-[45px] max-md:flex max-md:flex-col max-md:gap-0">
+        <div className="grid flex-1 grid-cols-[230px_1fr] gap-[32px] max-md:flex max-md:flex-col max-md:gap-0">
           <DashboardSidebar
             selectedView={selectedView}
             onSelect={setSelectedView}
@@ -88,7 +88,7 @@ export default function DashboardPage() {
           <section className="min-w-0 py-[42px] pb-6 max-md:py-[30px] max-md:pb-4">
           <div className="flex items-center justify-between" data-enter>
             <div>
-              <span className="inline-flex items-center gap-2 text-xs font-bold text-[#697468]">
+              <span className="inline-flex items-center gap-2 text-xs font-bold text-[#7157f5]">
                 <span className="size-[7px] rounded-full bg-[#86a286] shadow-[0_0_0_4px_rgba(134,162,134,0.13)]" />
                 {todayLabel}
               </span>
@@ -122,7 +122,7 @@ export default function DashboardPage() {
             ) : error ? (
               <div className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] border border-white/60 bg-white/45 p-5 text-center text-[11px] text-[#a9483e] shadow-[0_12px_36px_rgba(38,42,34,0.07)] backdrop-blur-xl">
                 <p className="m-0">{error}</p>
-                <button type="button" className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#435c4b]" onClick={reload}>تلاش دوباره</button>
+                <button type="button" className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#7157f5]" onClick={reload}>تلاش دوباره</button>
               </div>
             ) : isLoading ? (
               <div className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] border border-white/60 bg-white/45 p-5 text-[11px] text-[#85877f] shadow-[0_12px_36px_rgba(38,42,34,0.07)] backdrop-blur-xl">
