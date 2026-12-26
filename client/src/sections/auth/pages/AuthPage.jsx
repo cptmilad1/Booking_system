@@ -21,7 +21,7 @@ export default function AuthPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-[#f5f6fc] font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]" ref={root} dir="rtl">
+    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-transparent font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]" ref={root} dir="rtl">
       <header className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#242820]/10 max-md:h-[66px]" data-enter>
         <button className="border-0 bg-transparent p-0" onClick={() => navigate('/intro')} aria-label="بازگشت به صفحه‌ی معرفی"><Brand /></button>
         <div className="flex items-center gap-2"><ThemeToggle /><button className="cursor-pointer rounded-xl border border-[#7157f5]/15 bg-white/80 px-4 py-2.5 text-[12px] font-bold text-[#5944c7] shadow-sm dark:bg-[#252a43]" onClick={() => navigate('/intro')}>بازگشت به خانه</button></div>
