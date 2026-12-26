@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ActionButton, Brand, GlassCard } from '../../../shared/components'
 import { useGsapEntrance } from '../../../shared/hooks'
 import { useAppStore } from '../../../shared/store/useAppStore'
+import ThemeToggle from '../../../shared/components/ThemeToggle'
 import { introHighlights, toPersianDigits } from '../utils/highlights'
 
 export default function IntroPage() {
@@ -19,13 +20,13 @@ export default function IntroPage() {
 
   return (
     <main
-      className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-white font-vazirmatn text-[#242820] max-md:w-[calc(100%-36px)]"
+      className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-[#f5f6fc] font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]"
       ref={root}
       dir="rtl"
     >
       <header className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#242820]/10 max-md:h-[66px]" data-enter>
         <Brand />
-        <button className="cursor-pointer rounded-xl border border-[#242820]/10 bg-white px-5 py-2.5 text-[13px] font-bold text-[#242820] shadow-sm transition hover:border-[#e87532]/40 hover:text-[#cf6124]" onClick={() => openAuth('login')}>ورود</button>
+        <div className="flex items-center gap-2"><ThemeToggle /><button className="cursor-pointer rounded-xl border border-[#7157f5]/20 bg-white/80 px-5 py-2.5 text-[13px] font-bold text-[#5944c7] shadow-sm transition hover:border-[#7157f5]/50 hover:text-[#7157f5] dark:bg-[#252a43]" onClick={() => openAuth('login')}>ورود</button></div>
       </header>
 
       <section className="grid min-h-[500px] flex-1 grid-cols-[1fr_0.92fr] items-center gap-[clamp(36px,6vw,80px)] py-12 pb-9 max-md:min-h-0 max-md:grid-cols-1 max-md:gap-1 max-md:py-9 max-md:pb-2">
