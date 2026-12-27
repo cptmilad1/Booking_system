@@ -6,7 +6,8 @@ const links = [
   { id: 'services', icon: '◇', label: 'dashboard.availableServices' },
 ]
 
-export default function DashboardSidebar({ selectedView, onSelect, counts }) {\n  const { t } = useTranslation()
+export default function DashboardSidebar({ selectedView, onSelect, counts }) {
+  const { t } = useTranslation()
   return (
     <aside className="pt-[39px] max-md:order-2 max-md:pb-6 max-md:pt-0">
       <p className="mb-[13px] px-3 text-[10px] text-[#a0a197] max-md:hidden">{t('dashboard.workspace')}</p>
