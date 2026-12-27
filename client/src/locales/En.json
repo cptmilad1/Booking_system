@@ -39,15 +39,18 @@
     "highlights": [
       {
         "title": "Easy booking",
-        "text": "Choose a convenient time in just a few steps."
+        "text": "Choose a convenient time in just a few steps.",
+        "icon": "◷"
       },
       {
         "title": "Stay organized",
-        "text": "View and manage all your appointments in one place."
+        "text": "View and manage all your appointments in one place.",
+        "icon": "✦"
       },
       {
         "title": "Effortless experience",
-        "text": "A smooth, simple experience on every device."
+        "text": "A smooth, simple experience on every device.",
+        "icon": "✓"
       }
     ]
   },
@@ -89,7 +92,16 @@
     "resetTitle": "Set a new password",
     "sendReset": "Send reset link",
     "backToLogin": "Back to login",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "resetInvalidLink": "This reset link is incomplete. Please request a new one.",
+    "newPassword": "New password",
+    "passwordRequired": "Please enter a new password.",
+    "passwordMin": "Password must be at least 8 characters.",
+    "passwordMax": "Password is too long.",
+    "confirmPassword": "Confirm new password",
+    "confirmPasswordRequired": "Please confirm your password.",
+    "passwordMismatch": "The passwords do not match.",
+    "savePassword": "Save new password"
   },
   "dashboard": {
     "hello": "Hello, {{name}}.",
