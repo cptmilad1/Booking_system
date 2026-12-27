@@ -11,6 +11,11 @@ import {
 
 export default function AuthForm({ auth }) {
   const { t } = useTranslation()
+  const nameRules = nameValidation(t)
+  const emailRules = emailValidation(t)
+  const passwordRules = passwordValidation(t)
+  const phoneRules = phoneValidation(t)
+  const codeRules = verificationCodeValidation(t)
   const {
     authView,
     error,
@@ -38,7 +43,7 @@ export default function AuthForm({ auth }) {
             placeholder={t("auth.codePlaceholder")}
             autoComplete="one-time-code"
             register={register}
-            rules={verificationCodeValidation}
+            rules={codeRules}
             error={errors.code}
           />
           {error && <p className="m-0 text-[11px] leading-relaxed text-[#a9483e]" role="alert">{error}</p>}
@@ -68,7 +73,7 @@ export default function AuthForm({ auth }) {
               placeholder={t("auth.fullNamePlaceholder")}
               autoComplete="name"
               register={register}
-              rules={nameValidation}
+              rules={nameRules}
               error={errors.name}
             />
             <AuthField
@@ -78,7 +83,7 @@ export default function AuthForm({ auth }) {
               placeholder={t("auth.phonePlaceholder")}
               autoComplete="tel"
               register={register}
-              rules={phoneValidation}
+              rules={phoneRules}
               error={errors.phone}
             />
           </>
@@ -90,7 +95,7 @@ export default function AuthForm({ auth }) {
           placeholder="name@example.com"
           autoComplete="email"
           register={register}
-          rules={emailValidation}
+          rules={emailRules}
           error={errors.email}
         />
         <AuthField
@@ -100,7 +105,7 @@ export default function AuthForm({ auth }) {
           placeholder={t("auth.passwordPlaceholder")}
           autoComplete={isSignup ? 'new-password' : 'current-password'}
           register={register}
-          rules={passwordValidation}
+          rules={passwordRules}
           error={errors.password}
         />
         {error && <p className="m-0 text-[11px] leading-relaxed text-[#a9483e]" role="alert">{error}</p>}
