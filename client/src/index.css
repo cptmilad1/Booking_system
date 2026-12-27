@@ -34,6 +34,14 @@ body {
 
 button, input { font: inherit; }
 
+[dir="ltr"] {
+  font-family: Inter, Arial, "Segoe UI", sans-serif;
+}
+
+[dir="ltr"] .font-vazirmatn {
+  font-family: Inter, Arial, "Segoe UI", sans-serif;
+}
+
 .app-root {
   min-height: 100vh;
   background:
@@ -44,13 +52,9 @@ button, input { font: inherit; }
   transition: background-color .25s ease, color .25s ease;
 }
 
-.app-root [data-enter] {
-  will-change: transform, opacity;
-}
+.app-root [data-enter] { will-change: transform, opacity; }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-}
+[data-theme="dark"] { color-scheme: dark; }
 
 [data-theme="dark"].app-root {
   background:
@@ -65,22 +69,16 @@ button, input { font: inherit; }
   color: #f2f3ff !important;
 }
 
-[data-theme="dark"] [class*="bg-white"] {
-  background-color: rgba(31, 36, 58, .86) !important;
-}
+[data-theme="dark"] [class*="bg-white"] { background-color: rgba(31, 36, 58, .86) !important; }
 
 [data-theme="dark"] [class*="text-[#242820"],
 [data-theme="dark"] [class*="text-[#555950"],
 [data-theme="dark"] [class*="text-[#777a71"],
 [data-theme="dark"] [class*="text-[#85877f"],
 [data-theme="dark"] [class*="text-[#697468"],
-[data-theme="dark"] [class*="text-[#686e63"] {
-  color: #e5e7f5 !important;
-}
+[data-theme="dark"] [class*="text-[#686e63"] { color: #e5e7f5 !important; }
 
-[data-theme="dark"] [class*="border-[#242820"] {
-  border-color: rgba(225, 228, 255, .13) !important;
-}
+[data-theme="dark"] [class*="border-[#242820"] { border-color: rgba(225, 228, 255, .13) !important; }
 
 [data-theme="dark"] input {
   color: #f2f3ff !important;
@@ -90,14 +88,7 @@ button, input { font: inherit; }
 
 [data-theme="dark"] input::placeholder { color: #858ba7 !important; }
 
-[data-theme="dark"] .bg-\[url\('/assets/images/dashboard-background.jpg'\)\] {
-  background-image: none !important;
-}
-
-::selection {
-  color: white;
-  background: #7157f5;
-}
+::selection { color: white; background: #7157f5; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
