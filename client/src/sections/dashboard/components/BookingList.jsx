@@ -1,7 +1,7 @@
 import { GlassCard } from '../../../shared/components'
 import { useTranslation } from 'react-i18next'
 import { formatDate, formatTime } from '../../../shared/utils'
-import { getBookingStart, getBookingStatus } from '../utils/booking'
+import { getBookingStart } from '../utils/booking'
 
 const statusClassNames = {
   confirmed: 'bg-[#edf3eb] text-[#5e795c]',
