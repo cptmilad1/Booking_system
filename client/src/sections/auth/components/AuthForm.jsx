@@ -10,6 +10,7 @@ import {
 } from '../utils/validation'
 
 export default function AuthForm({ auth }) {
+  const { t } = useTranslation()
   const {
     authView,
     error,
@@ -32,9 +33,9 @@ export default function AuthForm({ auth }) {
         </div>
         <form className="grid gap-[15px]" onSubmit={submitVerification} noValidate>
           <AuthField
-            label="{t('auth.verificationCode')}"
+            label={t("auth.verificationCode")}
             name="code"
-            placeholder="{t('auth.codePlaceholder')}"
+            placeholder={t("auth.codePlaceholder")}
             autoComplete="one-time-code"
             register={register}
             rules={verificationCodeValidation}
@@ -52,29 +53,29 @@ export default function AuthForm({ auth }) {
   return (
     <GlassCard className="rounded-[26px] bg-white p-[30px] max-sm:p-5" data-enter>
       <div className="mb-[22px]">
-        <span className="text-[10px] font-bold text-[#697468]">{isSignup ? '{t('auth.welcome')}' : '{t('auth.welcomeBack')}'}</span>
-        <h1 className="mb-2 mt-2 text-[25px] font-bold tracking-tight">{isSignup ? '{t('auth.createTitle')}' : '{t('auth.loginTitle')}'}</h1>
+        <span className="text-[10px] font-bold text-[#697468]">{isSignup ? t('auth.welcome') : t('auth.welcomeBack')}</span>
+        <h1 className="mb-2 mt-2 text-[25px] font-bold tracking-tight">{isSignup ? t('auth.createTitle') : t('auth.loginTitle')}</h1>
         <p className="m-0 text-[11px] leading-[1.9] text-[#85877f]">
-          {isSignup ? '{t('auth.signupDescription')}' : '{t('auth.loginDescription')}'}
+          {isSignup ? t('auth.signupDescription') : t('auth.loginDescription')}
         </p>
       </div>
       <form className="grid gap-[15px]" onSubmit={submitCredentials} noValidate>
         {isSignup && (
           <>
             <AuthField
-              label="{t('auth.fullName')}"
+              label={t("auth.fullName")}
               name="name"
-              placeholder="{t('auth.fullNamePlaceholder')}"
+              placeholder={t("auth.fullNamePlaceholder")}
               autoComplete="name"
               register={register}
               rules={nameValidation}
               error={errors.name}
             />
             <AuthField
-              label="{t('auth.phone')}"
+              label={t("auth.phone")}
               name="phone"
               type="tel"
-              placeholder="{t('auth.phonePlaceholder')}"
+              placeholder={t("auth.phonePlaceholder")}
               autoComplete="tel"
               register={register}
               rules={phoneValidation}
@@ -83,7 +84,7 @@ export default function AuthForm({ auth }) {
           </>
         )}
         <AuthField
-          label="{t('auth.email')}"
+          label={t("auth.email")}
           name="email"
           type="email"
           placeholder="name@example.com"
@@ -93,10 +94,10 @@ export default function AuthForm({ auth }) {
           error={errors.email}
         />
         <AuthField
-          label="{t('auth.password')}"
+          label={t("auth.password")}
           name="password"
           type="password"
-          placeholder="{t('auth.passwordPlaceholder')}"
+          placeholder={t("auth.passwordPlaceholder")}
           autoComplete={isSignup ? 'new-password' : 'current-password'}
           register={register}
           rules={passwordValidation}
@@ -104,7 +105,7 @@ export default function AuthForm({ auth }) {
         />
         {error && <p className="m-0 text-[11px] leading-relaxed text-[#a9483e]" role="alert">{error}</p>}
         <ActionButton type="submit" className="mt-0.5 w-full" loading={isSubmitting}>
-          {isSignup ? '{t('auth.createAccount')}' : '{t('auth.loginAccount')}'}
+          {isSignup ? t('auth.createAccount') : t('auth.loginAccount')}
         </ActionButton>
       </form>
       <p className="mb-0 mt-[18px] text-center text-[9px] leading-relaxed text-[#9a9c93]">
