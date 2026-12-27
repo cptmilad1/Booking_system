@@ -10,7 +10,7 @@ import ThemeToggle from '../../../shared/components/ThemeToggle'
 import LanguageToggle from '../../../shared/components/LanguageToggle'
 
 export default function AuthPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const root = useRef(null)
   const authView = useAppStore((state) => state.authView)
   const setAuthView = useAppStore((state) => state.setAuthView)
@@ -24,9 +24,9 @@ export default function AuthPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-transparent font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]" ref={root} dir="rtl">
+    <main className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-transparent font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]" ref={root} dir={i18n.language === "fa" ? "rtl" : "ltr"}>
       <header className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#242820]/10 max-md:h-[66px]" data-enter>
-        <button className="border-0 bg-transparent p-0" onClick={() => navigate('/intro')} aria-label="بازگشت به {t('auth.introPage')}"><Brand /></button>
+        <button className="border-0 bg-transparent p-0" onClick={() => navigate('/intro')} aria-label={t("auth.introPage")}><Brand /></button>
         <div className="flex items-center gap-2"><LanguageToggle /><ThemeToggle /><button className="cursor-pointer rounded-xl border border-[#7157f5]/15 bg-white/80 px-4 py-2.5 text-[12px] font-bold text-[#5944c7] shadow-sm dark:bg-[#252a43]" onClick={() => navigate('/intro')}>{t('auth.backHome')}</button></div>
       </header>
       <section className="grid flex-1 grid-cols-[0.9fr_1fr] items-center gap-[8%] px-[3%] py-[43px] pb-[60px] max-md:grid-cols-1 max-md:gap-[15px] max-md:px-0 max-md:py-6 max-md:pb-10">
@@ -61,13 +61,13 @@ export default function AuthPage() {
           <AuthForm auth={auth} />
           {!auth.isVerifying && (
             <p className="mt-[18px] text-center text-[11px] text-[#85877f]" data-enter>
-              {authView === 'signup' ? '{t('auth.hasAccount')}' : '{t('auth.noAccount')}'}
+              {authView === 'signup' ? t('auth.hasAccount') : t('auth.noAccount')}
               <button
                 className="mr-2 cursor-pointer border-0 bg-transparent p-0 font-bold text-[#435c4b]"
                 type="button"
                 onClick={() => switchMode(authView === 'signup' ? 'login' : 'signup')}
               >
-                {authView === 'signup' ? '{t('auth.signIn')}' : '{t('common.signup')} کن'}
+                {authView === 'signup' ? t('auth.signIn') : '{t('common.signup')} کن'}
               </button>
             </p>
           )}
