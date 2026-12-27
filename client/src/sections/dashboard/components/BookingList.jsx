@@ -12,7 +12,8 @@ const statusClassNames = {
 }
 
 export default function BookingList({ bookings, services, isLoading, error, onRetry, onCancel, user }) {
-  const { t, i18n } = useTranslation()\n  const serviceById = new Map(services.map((service) => [service.id, service]))
+  const { t, i18n } = useTranslation()
+  const serviceById = new Map(services.map((service) => [service.id, service]))
 
   if (isLoading) {
     return <GlassCard className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] bg-white/45 p-5 text-[11px] text-[#85877f] backdrop-blur-xl"><span className="size-2 rounded-full bg-[#81947c]" />{t('dashboard.fetchBookings')}</GlassCard>
@@ -46,13 +47,13 @@ export default function BookingList({ bookings, services, isLoading, error, onRe
               {startsAt && (
                 <>
                   <strong className="text-[15px]">{new Intl.DateTimeFormat(i18n.language === 'fa' ? 'fa-IR' : 'en-US', { day: 'numeric' }).format(new Date(startsAt))}</strong>
-                  <span className="text-[9px] text-[#818a7d]">{new Intl.DateTimeFormat('fa-IR', { month: 'short' }).format(new Date(startsAt))}</span>
+                  <span className="text-[9px] text-[#818a7d]">{new Intl.DateTimeFormat(i18n.language === 'fa' ? 'fa-IR' : 'en-US', { month: 'short' }).format(new Date(startsAt))}</span>
                 </>
               )}
             </div>
             <div className="grid min-w-0 gap-1.5">
-              <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-[11px]">{service?.title || booking.service_title || '{t('dashboard.bookingDetails')}'}</strong>
-              <span className="text-[9px] text-[#8c8e85]">{startsAt ? `${formatDate(startsAt)}، ساعت ${formatTime(startsAt)}` : '{t('dashboard.bookingTime')}'}</span>
+              <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-[11px]">{service?.title || booking.service_title || t('dashboard.bookingDetails')}</strong>
+              <span className="text-[9px] text-[#8c8e85]">{startsAt ? `${formatDate(startsAt, i18n.language === 'fa' ? 'fa-IR' : 'en-US')}${i18n.language === 'fa' ? '، ساعت ' : ' at '}${formatTime(startsAt, i18n.language === 'fa' ? 'fa-IR' : 'en-US')}` : t('dashboard.bookingTime')}</span>
             </div>
             <span className={`mr-auto whitespace-nowrap rounded-full px-2.5 py-1.5 text-[9px] max-md:px-2 max-md:text-[8px] ${statusClassNames[booking.status] || 'bg-[#f0f0ec] text-[#777a71]'}`}>{getBookingStatus(booking.status)}</span>
             {user?.role === 'customer' && String(booking.customer_id) === String(user.id) && ['pending', 'confirmed'].includes(booking.status) && (
