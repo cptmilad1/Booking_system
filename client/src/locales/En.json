@@ -16,7 +16,8 @@
     "book": "Book service",
     "booking": "Booking...",
     "items": "items",
-    "today": "Today"
+    "today": "Today",
+    "brandInitial": "N"
   },
   "intro": {
     "eyebrow": "Booking, made simpler",
@@ -52,7 +53,9 @@
         "text": "A smooth, simple experience on every device.",
         "icon": "✓"
       }
-    ]
+    ],
+    "studio": "Ava Studio",
+    "studioInitial": "A"
   },
   "auth": {
     "tagline": "A better way to plan your time",
