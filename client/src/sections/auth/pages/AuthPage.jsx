@@ -67,7 +67,7 @@ export default function AuthPage() {
                 type="button"
                 onClick={() => switchMode(authView === 'signup' ? 'login' : 'signup')}
               >
-                {authView === 'signup' ? t('auth.signIn') : '{t('common.signup')} کن'}
+                {authView === 'signup' ? t('auth.signIn') : 't('common.signup')'}
               </button>
             </p>
           )}
