@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useGsapEntrance } from '../../../shared/hooks'
 import { useAppStore } from '../../../shared/store/useAppStore'
@@ -15,7 +16,7 @@ import ServiceList from '../components/ServiceList'
 import { getBookingStart } from '../utils/booking'
 
 export default function DashboardPage() {
-  const root = useRef(null)
+  const { t, i18n } = useTranslation()\n  const root = useRef(null)
   const [actionError, setActionError] = useState('')
   const [bookingId, setBookingId] = useState(null)
   const navigate = useNavigate()
@@ -68,7 +69,7 @@ export default function DashboardPage() {
     }
   }
 
-  const todayLabel = new Intl.DateTimeFormat('fa-IR', {
+  const todayLabel = new Intl.DateTimeFormat(i18n.language === 'fa' ? 'fa-IR' : 'en-US', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -93,9 +94,9 @@ export default function DashboardPage() {
                 {todayLabel}
               </span>
               <h1 className="mb-1.5 mt-3 text-[28px] font-bold tracking-tight max-md:text-[23px]">
-                روزت به‌خیر{user?.name ? `، ${user.name.split(' ')[0]}` : ''}.
+                {t('dashboard.goodDay')}{user?.name ? `، ${user.name.split(' ')[0]}` : ''}.
               </h1>
-              <p className="m-0 text-[11px] text-[#85877f]">نگاهی به برنامه‌ها و قرارهایت بینداز.</p>
+              <p className="m-0 text-[11px] text-[#85877f]">{t('dashboard.overview')}</p>
             </div>
             <div className="text-[76px] font-extrabold text-[#7157f5]/[0.12] max-md:text-[55px]" aria-hidden="true">ن</div>
           </div>
@@ -104,29 +105,29 @@ export default function DashboardPage() {
           {connectionError && <p className="mt-2 text-[10px] leading-relaxed text-[#8a795c]" role="status">{connectionError}</p>}
 
           <div className="mt-[27px] grid grid-cols-3 gap-[13px] max-md:mt-[21px] max-md:gap-2">
-            <StatCard icon="◷" label="قرارهای پیش‌رو" value={isLoading ? '—' : upcomingBookings.length} note="قرارهای فعال" accent tone="violet" />
-            <StatCard icon="✦" label="خدمات در دسترس" value={isLoading ? '—' : services.length} note="برای انتخاب" tone="cyan" />
-            <StatCard icon="✓" label="قرارهای تکمیل‌شده" value={isLoading ? '—' : bookings.filter((item) => item.status === 'completed').length} note="تا امروز" tone="coral" />
+            <StatCard icon="◷" label="{t('dashboard.upcoming')}" value={isLoading ? '—' : upcomingBookings.length} note="{t('dashboard.active')}" accent tone="violet" />
+            <StatCard icon="✦" label="{t('dashboard.services')}" value={isLoading ? '—' : services.length} note="{t('dashboard.choose')}" tone="cyan" />
+            <StatCard icon="✓" label="{t('dashboard.completed')}" value={isLoading ? '—' : bookings.filter((item) => item.status === 'completed').length} note="{t('dashboard.untilToday')}" tone="coral" />
           </div>
 
           <section className="mt-[35px] max-md:mt-[29px]" data-enter>
             <div className="mb-[15px] flex items-end justify-between">
               <div>
-                <span className="text-[9px] font-bold text-[#9a9c93]">برنامه‌ی تو</span>
-                <h2 className="mb-0 mt-1 text-[17px] font-bold">{selectedView === 'upcoming' ? 'قرارهای پیش‌رو' : 'خدمات در دسترس'}</h2>
+                <span className="text-[9px] font-bold text-[#9a9c93]">{t('dashboard.yourPlan')}</span>
+                <h2 className="mb-0 mt-1 text-[17px] font-bold">{selectedView === 'upcoming' ? '{t('dashboard.upcoming')}' : '{t('dashboard.services')}'}</h2>
               </div>
-              <span className="text-[10px] text-[#999b92]">{selectedView === 'upcoming' ? upcomingBookings.length : services.length} مورد</span>
+              <span className="text-[10px] text-[#999b92]">{selectedView === 'upcoming' ? upcomingBookings.length : services.length} {t('common.items')}</span>
             </div>
             {selectedView === 'upcoming' ? (
               <BookingList bookings={upcomingBookings} services={services} isLoading={isLoading} error={error} onRetry={reload} onCancel={cancelBooking} user={user} />
             ) : error ? (
               <div className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] border border-white/60 bg-white/45 p-5 text-center text-[11px] text-[#a9483e] shadow-[0_12px_36px_rgba(38,42,34,0.07)] backdrop-blur-xl">
                 <p className="m-0">{error}</p>
-                <button type="button" className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#7157f5]" onClick={reload}>تلاش دوباره</button>
+                <button type="button" className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#7157f5]" onClick={reload}>{t('common.retry')}</button>
               </div>
             ) : isLoading ? (
               <div className="grid min-h-[150px] place-content-center justify-items-center gap-2.5 rounded-[18px] border border-white/60 bg-white/45 p-5 text-[11px] text-[#85877f] shadow-[0_12px_36px_rgba(38,42,34,0.07)] backdrop-blur-xl">
-                <span className="size-2 rounded-full bg-[#81947c]" /> در حال دریافت خدمات...
+                <span className="size-2 rounded-full bg-[#81947c]" /> {t('dashboard.fetchServices')}
               </div>
             ) : (
               <div className="grid gap-2.5">
@@ -134,7 +135,7 @@ export default function DashboardPage() {
               </div>
             )}
           </section>
-          <footer className="pt-8 text-center text-[9px] text-[#a0a197]">با خیال آسوده برنامه‌ریزی کن <span className="mr-1 text-[#879a81]">✦</span></footer>
+          <footer className="pt-8 text-center text-[9px] text-[#a0a197]">{t('dashboard.registered')} <span className="mr-1 text-[#879a81]">✦</span></footer>
           </section>
         </div>
       </div>
