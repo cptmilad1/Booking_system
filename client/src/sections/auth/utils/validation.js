@@ -1,26 +1,26 @@
-export const nameValidation = {
-  required: 'نامت را وارد کن.',
-  minLength: { value: 2, message: 'نام باید حداقل دو حرف باشد.' },
-  maxLength: { value: 100, message: 'نام بیش از حد طولانی است.' },
-}
+export const nameValidation = (t) => ({
+  required: t('validation.nameRequired'),
+  minLength: { value: 2, message: t('validation.nameMin') },
+  maxLength: { value: 100, message: t('validation.nameMax') },
+})
 
-export const emailValidation = {
-  required: 'ایمیل را وارد کن.',
-  pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'یک ایمیل معتبر وارد کن.' },
-}
+export const emailValidation = (t) => ({
+  required: t('validation.emailRequired'),
+  pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t('validation.emailInvalid') },
+})
 
-export const passwordValidation = {
-  required: 'رمز عبور را وارد کن.',
-  minLength: { value: 8, message: 'رمز عبور باید حداقل ۸ کاراکتر باشد.' },
-  maxLength: { value: 72, message: 'رمز عبور بیش از حد طولانی است.' },
-}
+export const passwordValidation = (t) => ({
+  required: t('validation.passwordRequired'),
+  minLength: { value: 8, message: t('validation.passwordMin') },
+  maxLength: { value: 72, message: t('validation.passwordMax') },
+})
 
-export const phoneValidation = {
-  maxLength: { value: 30, message: 'شماره تلفن بیش از حد طولانی است.' },
-  validate: (value) => !value || value.length >= 10 || 'شماره تلفن باید حداقل ۱۰ رقم باشد.',
-}
+export const phoneValidation = (t) => ({
+  maxLength: { value: 30, message: t('validation.phoneMax') },
+  validate: (value) => !value || value.length >= 10 || t('validation.phoneMin'),
+})
 
-export const verificationCodeValidation = {
-  required: 'کد تأیید را وارد کن.',
-  pattern: { value: /^\d{6}$/, message: 'کد باید ۶ رقم باشد.' },
-}
+export const verificationCodeValidation = (t) => ({
+  required: t('validation.codeRequired'),
+  pattern: { value: /^\d{6}$/, message: t('validation.codeInvalid') },
+})
