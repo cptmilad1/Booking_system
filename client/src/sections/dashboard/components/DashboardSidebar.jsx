@@ -15,7 +15,7 @@ export default function DashboardSidebar({ selectedView, onSelect, counts }) {
         {links.map((link) => (
           <button
             type="button"
-            className={`flex w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 px-3 py-3 text-right text-[11px] max-md:justify-center max-md:gap-1.5 max-md:px-2.5 max-md:py-2.5 max-md:text-[10px] ${selectedView === link.id ? 'bg-[#eeeaff] font-bold text-[#31483a]' : 'bg-transparent text-[#777a71] hover:bg-[#7157f5]/[0.06]'}`}
+            className={`flex w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 px-3 py-3 text-start text-[11px] max-md:justify-center max-md:gap-1.5 max-md:px-2.5 max-md:py-2.5 max-md:text-[10px] ${selectedView === link.id ? 'bg-[#eeeaff] font-bold text-[#31483a]' : 'bg-transparent text-[#777a71] hover:bg-[#7157f5]/[0.06]'}`}
             onClick={() => onSelect(link.id)}
             key={link.id}
           >
