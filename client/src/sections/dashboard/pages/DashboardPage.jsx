@@ -99,7 +99,7 @@ export default function DashboardPage() {
               </h1>
               <p className="m-0 text-[11px] text-[#85877f]">{t('dashboard.overview')}</p>
             </div>
-            <div className="text-[76px] font-extrabold text-[#7157f5]/[0.12] max-md:text-[55px]" aria-hidden="true">ن</div>
+            <div className="text-[76px] font-extrabold text-[#7157f5]/[0.12] max-md:text-[55px]" aria-hidden="true">{t("common.brandInitial")}</div>
           </div>
 
           {actionError && <p className="mt-4 text-[11px] leading-relaxed text-[#a9483e]" role="alert">{actionError}</p>}
