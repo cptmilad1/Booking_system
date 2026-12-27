@@ -151,5 +151,19 @@
     "cancelled": "Cancelled",
     "completed": "Completed",
     "no_show": "No-show"
+  },
+  "validation": {
+    "nameRequired": "Please enter your name.",
+    "nameMin": "Name must be at least 2 characters.",
+    "nameMax": "Name is too long.",
+    "emailRequired": "Please enter your email.",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordRequired": "Please enter a password.",
+    "passwordMin": "Password must be at least 8 characters.",
+    "passwordMax": "Password is too long.",
+    "phoneMax": "Phone number is too long.",
+    "phoneMin": "Phone number must contain at least 10 digits.",
+    "codeRequired": "Please enter the verification code.",
+    "codeInvalid": "The code must contain 6 digits."
   }
 }
