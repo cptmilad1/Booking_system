@@ -95,7 +95,7 @@ export default function DashboardPage() {
                 {todayLabel}
               </span>
               <h1 className="mb-1.5 mt-3 text-[28px] font-bold tracking-tight max-md:text-[23px]">
-                {t('dashboard.goodDay')}{user?.name ? `، ${user.name.split(' ')[0]}` : ''}.
+                {t('dashboard.goodDay', { name: user?.name ? `${i18n.language === 'fa' ? '، ' : ', '}${user.name.split(' ')[0]}` : '' })}
               </h1>
               <p className="m-0 text-[11px] text-[#85877f]">{t('dashboard.overview')}</p>
             </div>
