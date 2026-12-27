@@ -132,5 +132,12 @@
     "emailRequired": "ایمیل را وارد کن.",
     "invalidEmail": "ایمیل معتبر نیست.",
     "submit": "ارسال پیوند بازیابی"
+  },
+  "bookingStatus": {
+    "pending": "در انتظار تأیید",
+    "confirmed": "تأیید شده",
+    "cancelled": "لغو شده",
+    "completed": "انجام شده",
+    "no_show": "عدم حضور"
   }
 }
