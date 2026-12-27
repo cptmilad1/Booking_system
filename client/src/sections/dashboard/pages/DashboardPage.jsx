@@ -16,7 +16,8 @@ import ServiceList from '../components/ServiceList'
 import { getBookingStart } from '../utils/booking'
 
 export default function DashboardPage() {
-  const { t, i18n } = useTranslation()\n  const root = useRef(null)
+  const { t, i18n } = useTranslation()
+  const root = useRef(null)
   const [actionError, setActionError] = useState('')
   const [bookingId, setBookingId] = useState(null)
   const navigate = useNavigate()
@@ -76,7 +77,7 @@ export default function DashboardPage() {
   }).format(new Date())
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden font-vazirmatn text-[#24243a]" ref={root} dir="rtl">
+    <main className="relative isolate min-h-screen overflow-hidden font-vazirmatn text-[#24243a]" ref={root} dir={i18n.language === "fa" ? "rtl" : "ltr"}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" />
       <div className="relative mx-auto flex min-h-screen w-[min(1240px,calc(100%-64px))] flex-col max-md:w-[calc(100%-36px)]">
         <DashboardHeader user={user} onLogout={logout} onHome={() => navigate('/intro')} />
@@ -105,16 +106,16 @@ export default function DashboardPage() {
           {connectionError && <p className="mt-2 text-[10px] leading-relaxed text-[#8a795c]" role="status">{connectionError}</p>}
 
           <div className="mt-[27px] grid grid-cols-3 gap-[13px] max-md:mt-[21px] max-md:gap-2">
-            <StatCard icon="◷" label="{t('dashboard.upcoming')}" value={isLoading ? '—' : upcomingBookings.length} note="{t('dashboard.active')}" accent tone="violet" />
-            <StatCard icon="✦" label="{t('dashboard.services')}" value={isLoading ? '—' : services.length} note="{t('dashboard.choose')}" tone="cyan" />
-            <StatCard icon="✓" label="{t('dashboard.completed')}" value={isLoading ? '—' : bookings.filter((item) => item.status === 'completed').length} note="{t('dashboard.untilToday')}" tone="coral" />
+            <StatCard icon="◷" label={t("dashboard.upcoming")} value={isLoading ? '—' : upcomingBookings.length} note={t("dashboard.active")} accent tone="violet" />
+            <StatCard icon="✦" label={t("dashboard.services")} value={isLoading ? '—' : services.length} note={t("dashboard.choose")} tone="cyan" />
+            <StatCard icon="✓" label={t("dashboard.completed")} value={isLoading ? '—' : bookings.filter((item) => item.status === 'completed').length} note={t("dashboard.untilToday")} tone="coral" />
           </div>
 
           <section className="mt-[35px] max-md:mt-[29px]" data-enter>
             <div className="mb-[15px] flex items-end justify-between">
               <div>
                 <span className="text-[9px] font-bold text-[#9a9c93]">{t('dashboard.yourPlan')}</span>
-                <h2 className="mb-0 mt-1 text-[17px] font-bold">{selectedView === 'upcoming' ? '{t('dashboard.upcoming')}' : '{t('dashboard.services')}'}</h2>
+                <h2 className="mb-0 mt-1 text-[17px] font-bold">{selectedView === 'upcoming' ? t('dashboard.upcoming') : t('dashboard.services')}</h2>
               </div>
               <span className="text-[10px] text-[#999b92]">{selectedView === 'upcoming' ? upcomingBookings.length : services.length} {t('common.items')}</span>
             </div>
