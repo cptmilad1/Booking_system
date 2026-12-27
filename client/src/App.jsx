@@ -16,6 +16,7 @@ export default function App() {
     i18n.changeLanguage(language)
     document.documentElement.lang = language
     document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr'
+    document.title = language === 'fa' ? 'نوبت | قرارهای بهتر، با خیال آسوده' : 'Nobat | Better appointments, with peace of mind'
   }, [language])
 
   useEffect(() => {
