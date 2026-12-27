@@ -51,7 +51,7 @@ export default function IntroPage() {
             <button className="cursor-pointer rounded-xl border border-[#242820]/10 bg-white px-4 py-3 text-[12px] font-bold text-[#73766e] transition hover:border-[#242820]/20 hover:text-[#242820]" onClick={() => openAuth('login')}>{t('intro.existing')}</button>
           </div>
           <div className="mt-9 flex items-center gap-3 text-[11px] text-[#85877f] max-md:mt-6">
-            <span className="flex flex-row-reverse pl-1" aria-hidden="true">
+            <span className="flex flex-row pl-1" aria-hidden="true">
               <i className="-ml-1.5 grid size-[27px] place-items-center rounded-full border-2 border-white bg-[#dce5db] text-[10px] not-italic text-[#7157f5]">م</i>
               <i className="-ml-1.5 grid size-[27px] place-items-center rounded-full border-2 border-white bg-[#eee2d1] text-[10px] not-italic text-[#876e55]">ر</i>
               <i className="-ml-1.5 grid size-[27px] place-items-center rounded-full border-2 border-white bg-[#e4dfe8] text-[10px] not-italic text-[#6b6178]">ن</i>
