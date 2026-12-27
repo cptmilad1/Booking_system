@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 function ServiceRow({ service, user, bookingId, onBook }) {
-  const { t, i18n } = useTranslation()\n  const [startAt, setStartAt] = useState('')
+  const { t, i18n } = useTranslation()
+  const [startAt, setStartAt] = useState('')
 
   return (
     <article className="flex flex-wrap items-center gap-3 rounded-[20px] border border-white/70 bg-white/65 shadow-[0_16px_38px_rgba(54,48,112,0.08)] p-[13px] shadow-[0_10px_30px_rgba(38,42,34,0.06)] backdrop-blur-xl">
@@ -36,7 +37,7 @@ function ServiceRow({ service, user, bookingId, onBook }) {
             disabled={bookingId === service.id}
             className="h-9 cursor-pointer rounded-lg border-0 bg-[#7157f5] px-3 text-[10px] font-bold text-white disabled:opacity-60"
           >
-            {bookingId === service.id ? t('common.booking') : 'رزرو خدمت'}
+            {bookingId === service.id ? t('common.booking') : t('common.book')}
           </button>
         </form>
       )}
@@ -45,6 +46,7 @@ function ServiceRow({ service, user, bookingId, onBook }) {
 }
 
 export default function ServiceList({ services, user, bookingId, onBook }) {
+  const { t } = useTranslation()
   if (services.length === 0) {
     return <p className="text-[11px] text-[#8b8d84]">{t('dashboard.noServices')}</p>
   }
