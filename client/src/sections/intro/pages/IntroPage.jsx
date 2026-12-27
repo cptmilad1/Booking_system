@@ -71,8 +71,8 @@ export default function IntroPage() {
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="grid size-[43px] place-items-center rounded-[14px] bg-[#e8ede6] text-lg font-extrabold text-[#4a604c]">آ</div>
-              <div className="grid gap-1.5"><strong className="text-xs">آتلیه‌ی آوا</strong><span className="text-[11px] text-[#8a8c83]">{t('intro.service')}</span></div>
+              <div className="grid size-[43px] place-items-center rounded-[14px] bg-[#e8ede6] text-lg font-extrabold text-[#4a604c]">{t("intro.studioInitial")}</div>
+              <div className="grid gap-1.5"><strong className="text-xs">{t('intro.studio')}</strong><span className="text-[11px] text-[#8a8c83]">{t('intro.service')}</span></div>
               <span className="mr-auto tracking-[2px] text-[#9a9c94]">•••</span>
             </div>
             <div className="mt-6 flex items-center gap-3">
