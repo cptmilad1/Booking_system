@@ -8,7 +8,7 @@ import ThemeToggle from '../../../shared/components/ThemeToggle'
 import LanguageToggle from '../../../shared/components/LanguageToggle'
 
 export default function IntroPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const highlights = t('intro.highlights', { returnObjects: true })
   const root = useRef(null)
   const navigate = useNavigate()
@@ -25,7 +25,7 @@ export default function IntroPage() {
     <main
       className="mx-auto flex min-h-screen w-[min(1180px,calc(100%-64px))] flex-col bg-transparent font-vazirmatn text-[#24243a] max-md:w-[calc(100%-36px)]"
       ref={root}
-      dir="rtl"
+      dir={i18n.language === "fa" ? "rtl" : "ltr"}
     >
       <header className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#242820]/10 max-md:h-[66px]" data-enter>
         <Brand />
@@ -90,7 +90,7 @@ export default function IntroPage() {
         </div>
       </section>
 
-      <section className="grid grid-cols-3 gap-4 pb-10 max-md:grid-cols-1 max-md:gap-2.5 max-md:py-5 max-md:pb-8" aria-label="{t('intro.benefits')}">
+      <section className="grid grid-cols-3 gap-4 pb-10 max-md:grid-cols-1 max-md:gap-2.5 max-md:py-5 max-md:pb-8" aria-label={t("intro.benefits")}>
         {highlights.map((item, index) => (
           <GlassCard className="relative flex min-h-[108px] items-start gap-3 rounded-[20px] bg-white p-5 max-md:min-h-[88px] max-md:items-center" key={item.title} data-enter>
             <span className="grid size-[34px] shrink-0 place-items-center rounded-xl bg-[#ebefe8] text-[17px] text-[#7157f5]">{item.icon}</span>
