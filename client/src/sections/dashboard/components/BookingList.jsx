@@ -55,7 +55,7 @@ export default function BookingList({ bookings, services, isLoading, error, onRe
               <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-[11px]">{service?.title || booking.service_title || t('dashboard.bookingDetails')}</strong>
               <span className="text-[9px] text-[#8c8e85]">{startsAt ? `${formatDate(startsAt, i18n.language === 'fa' ? 'fa-IR' : 'en-US')}${i18n.language === 'fa' ? '، ساعت ' : ' at '}${formatTime(startsAt, i18n.language === 'fa' ? 'fa-IR' : 'en-US')}` : t('dashboard.bookingTime')}</span>
             </div>
-            <span className={`mr-auto whitespace-nowrap rounded-full px-2.5 py-1.5 text-[9px] max-md:px-2 max-md:text-[8px] ${statusClassNames[booking.status] || 'bg-[#f0f0ec] text-[#777a71]'}`}>{getBookingStatus(booking.status)}</span>
+            <span className={`mr-auto whitespace-nowrap rounded-full px-2.5 py-1.5 text-[9px] max-md:px-2 max-md:text-[8px] ${statusClassNames[booking.status] || 'bg-[#f0f0ec] text-[#777a71]'}`}>{t(`bookingStatus.${booking.status}`, { defaultValue: booking.status })}</span>
             {user?.role === 'customer' && String(booking.customer_id) === String(user.id) && ['pending', 'confirmed'].includes(booking.status) && (
               <button
                 type="button"
