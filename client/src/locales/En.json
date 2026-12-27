@@ -132,5 +132,12 @@
     "emailRequired": "Please enter your email.",
     "invalidEmail": "Please enter a valid email address.",
     "submit": "Send reset link"
+  },
+  "bookingStatus": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled",
+    "completed": "Completed",
+    "no_show": "No-show"
   }
 }
