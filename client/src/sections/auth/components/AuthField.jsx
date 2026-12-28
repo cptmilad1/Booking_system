@@ -10,9 +10,9 @@ export default function AuthField({
 }) {
   return (
     <label className="grid gap-2">
-      <span className="text-[11px] font-bold text-[#555950]">{label}</span>
+      <span className="text-[11px] font-bold text-[#494966]">{label}</span>
       <input
-        className={`h-11 w-full rounded-xl border bg-white/75 px-3 text-xs text-[#242820] outline-none placeholder:text-[#b3b4ad] focus:border-[#9aaf98] focus:ring-4 focus:ring-[#728f6f]/10 ${error ? 'border-[#c97b70]' : 'border-[#242820]/10'}`}
+        className={`h-11 w-full rounded-xl border bg-white/80 px-3 text-xs text-[#24243a] dark:bg-[#1b2035] dark:text-white outline-none placeholder:text-[#b3b4ad] focus:border-[#7157f5] focus:ring-4 focus:ring-[#7157f5]/10 ${error ? 'border-[#c97b70]' : 'border-[#242820]/10'}`}
         type={type}
         placeholder={placeholder}
         autoComplete={autoComplete}

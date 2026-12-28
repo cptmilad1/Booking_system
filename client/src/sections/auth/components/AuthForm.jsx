@@ -1,4 +1,5 @@
 import { ActionButton, GlassCard } from '../../../shared/components'
+import { useTranslation } from 'react-i18next'
 import AuthField from './AuthField'
 import {
   emailValidation,
@@ -9,6 +10,12 @@ import {
 } from '../utils/validation'
 
 export default function AuthForm({ auth }) {
+  const { t } = useTranslation()
+  const nameRules = nameValidation(t)
+  const emailRules = emailValidation(t)
+  const passwordRules = passwordValidation(t)
+  const phoneRules = phoneValidation(t)
+  const codeRules = verificationCodeValidation(t)
   const {
     authView,
     error,
@@ -25,23 +32,23 @@ export default function AuthForm({ auth }) {
     return (
       <GlassCard className="rounded-[26px] bg-white p-[30px] max-sm:p-5" data-enter>
         <div className="mb-[22px]">
-          <span className="text-[10px] font-bold text-[#697468]">یک قدم تا شروع</span>
-          <h1 className="mb-2 mt-2 text-[25px] font-bold tracking-tight">ایمیلت را بررسی کن</h1>
-          <p className="m-0 text-[11px] leading-[1.9] text-[#85877f]">کد ۶ رقمی فرستاده‌شده به ایمیلت را وارد کن.</p>
+          <span className="text-[10px] font-bold text-[#697468]">{t('auth.verifyTag')}</span>
+          <h1 className="mb-2 mt-2 text-[25px] font-bold tracking-tight">{t('auth.verifyTitle')}</h1>
+          <p className="m-0 text-[11px] leading-[1.9] text-[#85877f]">{t('auth.verifyDescription')}</p>
         </div>
         <form className="grid gap-[15px]" onSubmit={submitVerification} noValidate>
           <AuthField
-            label="کد تأیید"
+            label={t("auth.verificationCode")}
             name="code"
-            placeholder="مثلاً ۱۲۳۴۵۶"
+            placeholder={t("auth.codePlaceholder")}
             autoComplete="one-time-code"
             register={register}
-            rules={verificationCodeValidation}
+            rules={codeRules}
             error={errors.code}
           />
           {error && <p className="m-0 text-[11px] leading-relaxed text-[#a9483e]" role="alert">{error}</p>}
-          <ActionButton type="submit" className="mt-0.5 w-full" loading={isSubmitting}>تأیید و ادامه</ActionButton>
-          <button type="button" className="mx-auto cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#435c4b]" onClick={resetVerification}>بازگشت</button>
+          <ActionButton type="submit" className="mt-0.5 w-full" loading={isSubmitting}>{t('auth.verifyContinue')}</ActionButton>
+          <button type="button" className="mx-auto cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[#435c4b]" onClick={resetVerification}>{t('common.back')}</button>
         </form>
       </GlassCard>
     )
@@ -51,63 +58,63 @@ export default function AuthForm({ auth }) {
   return (
     <GlassCard className="rounded-[26px] bg-white p-[30px] max-sm:p-5" data-enter>
       <div className="mb-[22px]">
-        <span className="text-[10px] font-bold text-[#697468]">{isSignup ? 'خوش آمدی به نوبت' : 'خوش برگشتی'}</span>
-        <h1 className="mb-2 mt-2 text-[25px] font-bold tracking-tight">{isSignup ? 'حساب بساز' : 'وارد حسابت شو'}</h1>
+        <span className="text-[10px] font-bold text-[#697468]">{isSignup ? t('auth.welcome') : t('auth.welcomeBack')}</span>
+        <h1 className="mb-2 mt-2 text-[25px] font-bold tracking-tight">{isSignup ? t('auth.createTitle') : t('auth.loginTitle')}</h1>
         <p className="m-0 text-[11px] leading-[1.9] text-[#85877f]">
-          {isSignup ? 'شروع یک تجربه‌ی ساده برای رزرو قرارهایت.' : 'برای دیدن قرارهایت وارد حساب شو.'}
+          {isSignup ? t('auth.signupDescription') : t('auth.loginDescription')}
         </p>
       </div>
       <form className="grid gap-[15px]" onSubmit={submitCredentials} noValidate>
         {isSignup && (
           <>
             <AuthField
-              label="نام و نام خانوادگی"
+              label={t("auth.fullName")}
               name="name"
-              placeholder="مثلاً نازنین احمدی"
+              placeholder={t("auth.fullNamePlaceholder")}
               autoComplete="name"
               register={register}
-              rules={nameValidation}
+              rules={nameRules}
               error={errors.name}
             />
             <AuthField
-              label="شماره تلفن (اختیاری)"
+              label={t("auth.phone")}
               name="phone"
               type="tel"
-              placeholder="۰۹۱۲۱۲۳۴۵۶۷"
+              placeholder={t("auth.phonePlaceholder")}
               autoComplete="tel"
               register={register}
-              rules={phoneValidation}
+              rules={phoneRules}
               error={errors.phone}
             />
           </>
         )}
         <AuthField
-          label="ایمیل"
+          label={t("auth.email")}
           name="email"
           type="email"
           placeholder="name@example.com"
           autoComplete="email"
           register={register}
-          rules={emailValidation}
+          rules={emailRules}
           error={errors.email}
         />
         <AuthField
-          label="رمز عبور"
+          label={t("auth.password")}
           name="password"
           type="password"
-          placeholder="حداقل ۸ کاراکتر"
+          placeholder={t("auth.passwordPlaceholder")}
           autoComplete={isSignup ? 'new-password' : 'current-password'}
           register={register}
-          rules={passwordValidation}
+          rules={passwordRules}
           error={errors.password}
         />
         {error && <p className="m-0 text-[11px] leading-relaxed text-[#a9483e]" role="alert">{error}</p>}
         <ActionButton type="submit" className="mt-0.5 w-full" loading={isSubmitting}>
-          {isSignup ? 'ساخت حساب' : 'ورود به حساب'}
+          {isSignup ? t('auth.createAccount') : t('auth.loginAccount')}
         </ActionButton>
       </form>
       <p className="mb-0 mt-[18px] text-center text-[9px] leading-relaxed text-[#9a9c93]">
-        با ادامه، شرایط استفاده و حریم خصوصی نوبت را می‌پذیری.
+        {t('auth.terms')}
       </p>
     </GlassCard>
   )

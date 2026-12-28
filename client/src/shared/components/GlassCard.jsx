@@ -11,7 +11,7 @@ export default function GlassCard({ className = '', children, ...props }) {
         "--lg-glass-blur": "0",
         "--lg-rim-shine": "0.18",
       }}
-      className={`rounded-3xl border border-[#242820]/[0.06] text-[#242820] shadow-[0_12px_36px_rgba(38,42,34,0.07)] ${className}`.trim()}
+      className={`rounded-3xl border border-[#24243a]/[0.07] bg-white/75 text-[#24243a] shadow-[0_14px_38px_rgba(42,43,82,0.08)] transition-colors duration-200 dark:border-white/10 dark:bg-[#1f243a]/85 dark:text-[#f2f3ff] ${className}`.trim()}
       {...props}
     >
       {children}
