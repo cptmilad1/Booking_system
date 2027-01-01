@@ -4,7 +4,7 @@
   "description": "",
   "main": "./app.js",
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test",
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
     "migrate": "node-pg-migrate -m migrations --migration-file-language sql --envPath .env"
